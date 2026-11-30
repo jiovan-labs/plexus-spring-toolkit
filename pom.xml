@@ -58,7 +58,7 @@
         <minio.version>9.0.4</minio.version>
         <mybatis.version>3.6.0</mybatis.version>
         <pagehelper.version>6.1.1</pagehelper.version>
-        <plexus-common-tolkit.version>4.0.0</plexus-common-tolkit.version>
+        <plexus-common-toolkit.version>4.0.0</plexus-common-toolkit.version>
 
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
         <maven-install-plugin.version>3.1.4</maven-install-plugin.version>
@@ -261,8 +261,8 @@
         </dependency>
         <dependency>
             <groupId>com.jiovan.plexus</groupId>
-            <artifactId>plexus-common-tolkit</artifactId>
-            <version>${plexus-common-tolkit.version}</version>
+            <artifactId>plexus-common-toolkit</artifactId>
+            <version>${plexus-common-toolkit.version}</version>
             <exclusions>
                 <exclusion>
                     <groupId>jakarta.annotation</groupId>
