@@ -46,4 +46,6 @@ public abstract class DataConflictConst {
     public static final String RANK_UNAVAILABLE = PREFIX + "rankUnavailable";    // $NON-NLS-1$
     public static final String ORGAN_AVAILABLE = PREFIX + "organAvailable";    // $NON-NLS-1$
     public static final String ORGAN_UNAVAILABLE = PREFIX + "organUnavailable";    // $NON-NLS-1$
+    public static final String UPLOAD_AVAILABLE = PREFIX + "uploadAvailable";    // $NON-NLS-1$
+    public static final String UPLOAD_UNAVAILABLE = PREFIX + "uploadUnavailable";    // $NON-NLS-1$
 }
