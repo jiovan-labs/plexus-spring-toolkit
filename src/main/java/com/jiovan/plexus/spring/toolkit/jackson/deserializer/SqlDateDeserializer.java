@@ -49,7 +49,7 @@ public class SqlDateDeserializer extends ValueDeserializer<Date> {
     /**
      * Default date formats used for parsing string values into {@link java.sql.Date}.
      */
-    private String[] dateFormats = TemporalFormatCombo.ALL_DATETIME_DATES;
+    private String[] dateFormats = TemporalFormatCombo.DATETIME_DATE_FORMATS;
 
     /**
      * Deserialize a JSON string value into a {@link java.sql.Date} using configured format patterns.

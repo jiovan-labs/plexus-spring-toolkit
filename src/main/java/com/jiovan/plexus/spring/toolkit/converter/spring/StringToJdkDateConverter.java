@@ -38,7 +38,7 @@ import lombok.Setter;
 @Setter
 @SuppressWarnings("unused")
 public class StringToJdkDateConverter implements Converter<String, Date> {
-    private String[] formats = TemporalFormatCombo.ALL_DATETIME_DATES;
+    private String[] formats = TemporalFormatCombo.DATETIME_DATE_FORMATS;
 
     /**
      * Convert a string value to a {@link Date} using the configured formats.

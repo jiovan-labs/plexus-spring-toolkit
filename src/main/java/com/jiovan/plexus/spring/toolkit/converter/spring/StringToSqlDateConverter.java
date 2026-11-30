@@ -39,7 +39,7 @@ import lombok.Setter;
 @Setter
 @SuppressWarnings("unused")
 public class StringToSqlDateConverter implements Converter<String, Date> {
-    private String[] formats = TemporalFormatCombo.ALL_DATETIME_DATES;
+    private String[] formats = TemporalFormatCombo.DATETIME_DATE_FORMATS;
 
     /**
      * Convert a string value to a {@link Date} using the configured formats.
