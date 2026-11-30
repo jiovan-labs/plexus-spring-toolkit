@@ -71,6 +71,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.context.request.async.WebAsyncManager;
 import org.springframework.web.context.request.async.WebAsyncUtils;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.servlet.DispatcherServlet;
 import org.springframework.web.servlet.FlashMap;
 import org.springframework.web.servlet.FlashMapManager;
@@ -451,6 +452,31 @@ public abstract class WebUtilsWraps {
      */
     public static FlashMap getInputFlashMap(@Nullable HttpServletRequest request) {
         return (request == null) ? null : (FlashMap) request.getAttribute(DispatcherServlet.INPUT_FLASH_MAP_ATTRIBUTE);
+    }
+
+    /**
+     * Detect the filename of the multipart file bound to the given field of the request.
+     *
+     * @param request The HTTP request, may be {@code null}
+     * @param fieldName The multipart field name, may be {@code null}
+     *
+     * @return The original filename, or {@code null}
+     *
+     * @see org.springframework.web.multipart.MultipartHttpServletRequest
+     */
+    @Nullable
+    public static String getMultipartFilename(@Nullable HttpServletRequest request, @Nullable String fieldName) {
+        if (request == null || StringUtils.isBlank(fieldName)) {
+            return null;
+        }
+        if (request instanceof MultipartHttpServletRequest multipartRequest) {
+            MultipartFile file = multipartRequest.getFile(fieldName);
+            if (file != null) {
+                return StringUtils.trimToNull(file.getOriginalFilename());
+            }
+        }
+        List<Part> parts = getServletPartsQuietly(request, fieldName);
+        return CollectionPlainWraps.isEmpty(parts) ? null : getServletPartFilename(ListPlainWraps.getFirst(parts));
     }
 
     /**
@@ -1127,7 +1153,7 @@ public abstract class WebUtilsWraps {
     }
 
     /**
-     * Save the given multipart file to a destination path.
+     * Write the given multipart file to a destination path.
      *
      * @param multipart The given multipart
      * @param output The output target, may be {@code null}
@@ -1138,7 +1164,7 @@ public abstract class WebUtilsWraps {
      * @throws IllegalArgumentException If the operation fails
      * @throws IOException If the operation fails
      */
-    public static boolean saveMultipartFile(@Nullable MultipartFile multipart, @Nullable File output, boolean append) throws IllegalArgumentException, IOException {
+    public static boolean writeMultipartFile(@Nullable MultipartFile multipart, @Nullable File output, boolean append) throws IllegalArgumentException, IOException {
         if (ObjectUtils.anyNull(multipart, output)) {
             return false;
         }
@@ -1148,7 +1174,7 @@ public abstract class WebUtilsWraps {
     }
 
     /**
-     * Save the multipart file, ignoring failures.
+     * Write the multipart file, ignoring failures.
      *
      * @param multipart The given multipart
      * @param output The output target, may be {@code null}
@@ -1156,16 +1182,16 @@ public abstract class WebUtilsWraps {
      *
      * @return Whether the condition holds
      */
-    public static boolean saveMultipartFileQuietly(@Nullable MultipartFile multipart, @Nullable File output, boolean append) {
+    public static boolean writeMultipartFileQuietly(@Nullable MultipartFile multipart, @Nullable File output, boolean append) {
         try {
-            return saveMultipartFile(multipart, output, append);
+            return writeMultipartFile(multipart, output, append);
         } catch (Exception ignored) {
         }
         return false;
     }
 
     /**
-     * Save the given servlet part to a destination path.
+     * Write the given servlet part to a destination path.
      *
      * @param part The given part
      * @param output The output target, may be {@code null}
@@ -1176,16 +1202,16 @@ public abstract class WebUtilsWraps {
      * @throws IllegalArgumentException If the operation fails
      * @throws IOException If the operation fails
      */
-    public static long saveServletPart(@Nullable Part part, @Nullable File output, boolean append) throws IllegalArgumentException, IOException {
+    public static long writeServletPart(@Nullable Part part, @Nullable File output, boolean append) throws IllegalArgumentException, IOException {
         if (ObjectUtils.anyNull(part, output)) {
             return 0L;
         }
         FileUtils.forceMkdirParent(output);
-        return saveServletPart(part, FileUtils.openOutputStream(output, append), IOUtils.DEFAULT_BUFFER_SIZE);
+        return writeServletPart(part, FileUtils.openOutputStream(output, append), IOUtils.DEFAULT_BUFFER_SIZE);
     }
 
     /**
-     * Save the given servlet part to a destination path.
+     * Write the given servlet part to a destination path.
      *
      * @param part The given part
      * @param output The output target, may be {@code null}
@@ -1196,7 +1222,7 @@ public abstract class WebUtilsWraps {
      * @throws IllegalArgumentException If the operation fails
      * @throws IOException If the operation fails
      */
-    public static long saveServletPart(@Nullable Part part, @Nullable OutputStream output, int bufferSize) throws IllegalArgumentException, IOException {
+    public static long writeServletPart(@Nullable Part part, @Nullable OutputStream output, int bufferSize) throws IllegalArgumentException, IOException {
         if (ObjectUtils.anyNull(part, output) || bufferSize < 0) {
             return 0L;
         }
@@ -1206,7 +1232,7 @@ public abstract class WebUtilsWraps {
     }
 
     /**
-     * Save the servlet part, ignoring failures.
+     * Write the servlet part, ignoring failures.
      *
      * @param part The given part
      * @param output The output target, may be {@code null}
@@ -1214,16 +1240,16 @@ public abstract class WebUtilsWraps {
      *
      * @return The result of the operation
      */
-    public static long saveServletPartQuietly(@Nullable Part part, @Nullable File output, boolean append) {
+    public static long writeServletPartQuietly(@Nullable Part part, @Nullable File output, boolean append) {
         try {
-            return saveServletPart(part, output, append);
+            return writeServletPart(part, output, append);
         } catch (Exception ignored) {
         }
         return 0L;
     }
 
     /**
-     * Save the servlet part, ignoring failures.
+     * Write the servlet part, ignoring failures.
      *
      * @param part The given part
      * @param output The output target, may be {@code null}
@@ -1231,9 +1257,9 @@ public abstract class WebUtilsWraps {
      *
      * @return The result of the operation
      */
-    public static long saveServletPartQuietly(@Nullable Part part, @Nullable OutputStream output, int bufferSize) {
+    public static long writeServletPartQuietly(@Nullable Part part, @Nullable OutputStream output, int bufferSize) {
         try {
-            return saveServletPart(part, output, bufferSize);
+            return writeServletPart(part, output, bufferSize);
         } catch (Exception ignored) {
         }
         return 0L;
