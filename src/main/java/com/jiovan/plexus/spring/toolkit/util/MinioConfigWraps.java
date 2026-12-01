@@ -52,7 +52,7 @@ import io.minio.SetBucketPolicyArgs;
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public abstract class MinioConfigWraps {
     /**
-     * Build a configured MinIO client.
+     * Build a configured MinIO client. Bucket creation and access setup are skipped when no bucket is configured.
      *
      * @param properties The properties, may be {@code null}
      *
@@ -88,12 +88,12 @@ public abstract class MinioConfigWraps {
         } else {
             minioClient.disableVirtualStyleEndpoint();
         }
-        if (StringUtils.isNotBlank(properties.getBucketName())) {
-            if (BooleanUtils.isTrue(properties.getAutoCreateBucket()) && !isBucketExist(minioClient, properties.getBucketName())) {
-                makeBucket(minioClient, properties.getBucketName(), properties.getRegion());
+        if (StringUtils.isNotBlank(properties.getBucket())) {
+            if (BooleanUtils.isTrue(properties.getAutoCreateBucket()) && !isBucketExist(minioClient, properties.getBucket())) {
+                makeBucket(minioClient, properties.getBucket(), properties.getRegion());
             }
-            if (properties.getAccessControl() != null && isBucketExist(minioClient, properties.getBucketName())) {
-                setBucketAccess(minioClient, properties.getBucketName(), properties.getAccessControl());
+            if (properties.getAccessControl() != null && isBucketExist(minioClient, properties.getBucket())) {
+                setBucketAccess(minioClient, properties.getBucket(), properties.getAccessControl());
             }
         }
         return minioClient;
@@ -102,37 +102,37 @@ public abstract class MinioConfigWraps {
     /**
      * Return whether the configured bucket exists.
      *
-     * @param minioClient The MinIO client, may be {@code null}
-     * @param bucketName The bucket name
+     * @param client The MinIO client, may be {@code null}
+     * @param bucket The bucket name, may be {@code null} or blank
      *
-     * @return Whether the condition holds
+     * @return Whether the condition holds, {@code false} if the bucket name is blank
      *
      * @throws Exception If the operation fails
      */
-    public static boolean isBucketExist(@Nonnull MinioClient minioClient, @Nonnull String bucketName) throws Exception {
-        if (StringUtils.isBlank(bucketName)) {
+    public static boolean isBucketExist(@Nonnull MinioClient client, @Nullable String bucket) throws Exception {
+        if (StringUtils.isBlank(bucket)) {
             return false;
         }
-        BucketExistsArgs existsArgs = BucketExistsArgs.builder().bucket(bucketName).build();
-        return minioClient.bucketExists(existsArgs);
+        BucketExistsArgs existsArgs = BucketExistsArgs.builder().bucket(bucket).build();
+        return client.bucketExists(existsArgs);
     }
 
     /**
      * Return whether the configured bucket is publicly accessible.
      *
-     * @param minioClient The MinIO client, may be {@code null}
-     * @param bucketName The bucket name
+     * @param client The MinIO client, may be {@code null}
+     * @param bucket The bucket name, may be {@code null} or blank
      *
-     * @return Whether the condition holds
+     * @return Whether the condition holds, {@code false} if the bucket name is blank
      */
     @SuppressWarnings("unchecked")
-    public static boolean isBucketPublic(@Nonnull MinioClient minioClient, @Nonnull String bucketName) {
-        if (StringUtils.isBlank(bucketName)) {
+    public static boolean isBucketPublic(@Nonnull MinioClient client, @Nullable String bucket) {
+        if (StringUtils.isBlank(bucket)) {
             return false;
         }
         try {
-            GetBucketPolicyArgs policyArgs = GetBucketPolicyArgs.builder().bucket(bucketName).build();
-            String policyJson = minioClient.getBucketPolicy(policyArgs);
+            GetBucketPolicyArgs policyArgs = GetBucketPolicyArgs.builder().bucket(bucket).build();
+            String policyJson = client.getBucketPolicy(policyArgs);
             if (StringUtils.isBlank(policyJson)) {
                 return false;
             }
@@ -151,7 +151,7 @@ public abstract class MinioConfigWraps {
                 if (!CollectionPlainWraps.containsString((List<String>) statement.get("Action"), "s3:GetObject")) {    // $NON-NLS-1$ // $NON-NLS-2$
                     continue;
                 }
-                if (!CollectionPlainWraps.containsString((List<String>) statement.get("Resource"), "arn:aws:s3:::" + bucketName + "/*")) {    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
+                if (!CollectionPlainWraps.containsString((List<String>) statement.get("Resource"), "arn:aws:s3:::" + bucket + "/*")) {    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                     continue;
                 }
                 if (statement.get("Principal") instanceof String || statement.get("Principal") instanceof Map) {
@@ -173,66 +173,66 @@ public abstract class MinioConfigWraps {
     /**
      * Create the configured bucket.
      *
-     * @param minioClient The MinIO client, may be {@code null}
-     * @param bucketName The bucket name
-     * @param region The region, may be {@code null}
+     * @param client The MinIO client, may be {@code null}
+     * @param bucket The bucket name, may be {@code null} or blank
+     * @param region The region, may be {@code null} or blank
      *
      * @throws Exception If the operation fails
      */
-    public static void makeBucket(@Nonnull MinioClient minioClient, @Nonnull String bucketName, @Nullable String region) throws Exception {
-        if (StringUtils.isBlank(bucketName)) {
+    public static void makeBucket(@Nonnull MinioClient client, @Nullable String bucket, @Nullable String region) throws Exception {
+        if (StringUtils.isBlank(bucket)) {
             return;
         }
-            MakeBucketArgs.Builder argsBuilder = MakeBucketArgs.builder().bucket(bucketName);
-            StringUtilsWraps.ifNotBlank(region, argsBuilder::region);
-            minioClient.makeBucket(argsBuilder.objectLock(true).build());
+        MakeBucketArgs.Builder argsBuilder = MakeBucketArgs.builder().bucket(bucket);
+        StringUtilsWraps.ifNotBlank(region, argsBuilder::region);
+        client.makeBucket(argsBuilder.objectLock(true).build());
     }
 
     /**
      * Set the access policy of the configured bucket.
      *
-     * @param minioClient The MinIO client, may be {@code null}
-     * @param bucketName The bucket name
-     * @param accessType The access type
+     * @param client The MinIO client, may be {@code null}
+     * @param bucket The bucket name, may be {@code null} or blank
+     * @param access The access type
      *
      * @throws Exception If the operation fails
      */
-    public static void setBucketAccess(@Nonnull MinioClient minioClient, @Nonnull String bucketName, @Nonnull MinioAccessType accessType) throws Exception {
-        if (StringUtils.isBlank(bucketName)) {
+    public static void setBucketAccess(@Nonnull MinioClient client, @Nullable String bucket, @Nonnull MinioAccessType access) throws Exception {
+        if (StringUtils.isBlank(bucket)) {
             return;
         }
         Map<String, Object> readonlyPolicy = new HashMap<>();
         // Fixed version, only "2012-10-17" and "2008-10-17" available
         readonlyPolicy.put("Version", "2012-10-17");    // $NON-NLS-1$ // $NON-NLS-2$
         Map<String, Object> policyStatement = new HashMap<>();
-        switch (accessType) {
+        switch (access) {
             case DEFAULT:
                 policyStatement.put("Effect", "Allow");    // $NON-NLS-1$ // $NON-NLS-2$
                 policyStatement.put("Principal", Collections.singletonMap("AWS", Collections.singletonList("arn:aws:iam::owner-account-id:root")));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                 policyStatement.put("Action", Set.of("s3:GetBucketLocation", "s3:ListBucket", "s3:ListBucketMultipartUploads", "s3:GetObject", "s3:PutObject", "s3:DeleteObject"));    // $NON-NLS-1$ // $NON-NLS-2$ $NON-NLS-3$ // $NON-NLS-4$ // $NON-NLS-5$ // $NON-NLS-6$ // $NON-NLS-7$
-                policyStatement.put("Resource", Set.of("arn:aws:s3:::" + bucketName, "arn:aws:s3:::" + bucketName + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$ // $NON-NLS-4$
+                policyStatement.put("Resource", Set.of("arn:aws:s3:::" + bucket, "arn:aws:s3:::" + bucket + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$ // $NON-NLS-4$
                 break;
             case PRIVATE:
                 policyStatement.put("Effect", "Deny");    // $NON-NLS-1$ // $NON-NLS-2$
                 policyStatement.put("Principal", Collections.singletonMap("AWS", Collections.singletonList("*")));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                 policyStatement.put("Action", Collections.singletonList("s3:GetObject"));    // $NON-NLS-1$ // $NON-NLS-2$
-                policyStatement.put("Resource", Collections.singletonList("arn:aws:s3:::" + bucketName + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
+                policyStatement.put("Resource", Collections.singletonList("arn:aws:s3:::" + bucket + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                 break;
             case PUBLIC_READ:
             case PUBLIC_READ_WRITE:
-                Set<String> publicActions = (accessType == MinioAccessType.PUBLIC_READ) ? Set.of("s3:GetObject") : Set.of("s3:GetObject", "s3:PutObject", "s3:DeleteObject");    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$ // $NON-NLS-4$
+                Set<String> publicActions = (access == MinioAccessType.PUBLIC_READ) ? Set.of("s3:GetObject") : Set.of("s3:GetObject", "s3:PutObject", "s3:DeleteObject");    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$ // $NON-NLS-4$
                 policyStatement.put("Effect", "Allow");    // $NON-NLS-1$ // $NON-NLS-2$
                 policyStatement.put("Principal", Collections.singletonMap("AWS", Collections.singletonList("*")));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                 policyStatement.put("Action", publicActions);    // $NON-NLS-1$
-                policyStatement.put("Resource", Collections.singletonList("arn:aws:s3:::" + bucketName + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
+                policyStatement.put("Resource", Collections.singletonList("arn:aws:s3:::" + bucket + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                 break;
             case AUTHENTICATED_READ:
             case AUTHENTICATED_READ_WRITE:
-                Set<String> authActions = (accessType == MinioAccessType.AUTHENTICATED_READ) ? Set.of("s3:GetObject") : Set.of("s3:GetObject", "s3:PutObject", "s3:DeleteObject");    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$ // $NON-NLS-4$
+                Set<String> authActions = (access == MinioAccessType.AUTHENTICATED_READ) ? Set.of("s3:GetObject") : Set.of("s3:GetObject", "s3:PutObject", "s3:DeleteObject");    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$ // $NON-NLS-4$
                 policyStatement.put("Effect", "Allow");    // $NON-NLS-1$ // $NON-NLS-2$
                 policyStatement.put("Principal", Collections.singletonMap("AWS", Collections.singletonList("*")));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                 policyStatement.put("Action", authActions);    // $NON-NLS-1$ // $NON-NLS-2$
-                policyStatement.put("Resource", Collections.singletonList("arn:aws:s3:::" + bucketName + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
+                policyStatement.put("Resource", Collections.singletonList("arn:aws:s3:::" + bucket + "/*"));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$
                 policyStatement.put("Condition", Collections.singletonMap("StringEquals", Collections.singletonMap("s3:ExistingObjectTag/Authentication", "required")));    // $NON-NLS-1$ // $NON-NLS-2$ // $NON-NLS-3$ // $NON-NLS-4$
                 break;
             default:
@@ -246,7 +246,7 @@ public abstract class MinioConfigWraps {
         if (StringUtils.isBlank(readonlyJson)) {
             return;
         }
-        SetBucketPolicyArgs policyArgs = SetBucketPolicyArgs.builder().bucket(bucketName).config(readonlyJson).build();
-        minioClient.setBucketPolicy(policyArgs);
+        SetBucketPolicyArgs policyArgs = SetBucketPolicyArgs.builder().bucket(bucket).config(readonlyJson).build();
+        client.setBucketPolicy(policyArgs);
     }
 }

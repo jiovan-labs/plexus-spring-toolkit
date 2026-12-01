@@ -83,8 +83,10 @@ public class MinioProperties implements Serializable {
 
     /**
      * Default bucket for endpoint
+     * <p>
+     * Optional. If not set, the bucket will not be created or configured automatically
      */
-    private String bucketName;
+    private String bucket;
 
     /**
      * The domain of endpoint for accessing files
