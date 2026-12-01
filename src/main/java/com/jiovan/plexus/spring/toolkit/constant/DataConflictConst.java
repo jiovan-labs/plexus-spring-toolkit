@@ -29,6 +29,7 @@ public abstract class DataConflictConst {
 
     public static final String INVALID_PARAMETER = PREFIX + "invalidParameter";    // $NON-NLS-1$
     public static final String FILE_ALREADY_EXISTS = PREFIX + "fileAlreadyExists";    // $NON-NLS-1$
+    public static final String RECORD_ALREADY_EXISTS = PREFIX + "recordAlreadyExists";    // $NON-NLS-1$
     public static final String RECORD_NOT_FOUND = PREFIX + "recordNotFound";    // $NON-NLS-1$
     public static final String USER_NOT_FOUND = PREFIX + "userNotFound";    // $NON-NLS-1$
     public static final String ROLE_NOT_FOUND = PREFIX + "roleNotFound";    // $NON-NLS-1$
