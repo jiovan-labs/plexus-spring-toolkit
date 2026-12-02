@@ -23,6 +23,7 @@ import java.util.Set;
 import jakarta.annotation.Nullable;
 import jakarta.servlet.http.HttpServletRequest;
 import org.apache.commons.lang3.ObjectUtils;
+import com.jiovan.plexus.common.toolkit.constant.StringVariantConst;
 import com.jiovan.plexus.common.toolkit.util.ArrayUtilsWraps;
 import com.jiovan.plexus.common.toolkit.util.BeanUtilsWraps;
 import com.jiovan.plexus.common.toolkit.util.CollectionPlainWraps;
@@ -408,6 +409,7 @@ public abstract class RequestPopulateWraps {
             return;
         }
         Set<String> ignores = CollectionPlainWraps.newHashSetIfNull(ignoredFields);
+        ignores.add(StringVariantConst.TIMESTAMP);
         CollectionPlainWraps.addAllIfNotBlank(ignores, ReflectionUtilsWraps.getFieldNamesWithAnyAnnotationsToSet(bean.getClass(), BeanCopierConst.IGNORABLE_ANNOTATIONS));
         popRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ignores);
     }
