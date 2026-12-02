@@ -254,7 +254,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Boolean getBooleanCookie(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Boolean defaultValue) {
-        return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(getStringCookieTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(getStringCookieTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -281,7 +281,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Double getDoubleCookie(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Double defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(getStringCookieTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(getStringCookieTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -308,7 +308,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Float getFloatCookie(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Float defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(getStringCookieTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(getStringCookieTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -335,7 +335,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Integer getIntegerCookie(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Integer defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(getStringCookieTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(getStringCookieTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -362,7 +362,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Long getLongCookie(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Long defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(getStringCookieTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(getStringCookieTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -389,7 +389,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Short getShortCookie(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Short defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(getStringCookieTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(getStringCookieTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -429,8 +429,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringCookieTrimming(@Nullable HttpServletRequest request, @Nullable String name) {
-        return getStringCookieTrimming(request, name, false, null);
+    public static String getStringCookieTrimmed(@Nullable HttpServletRequest request, @Nullable String name) {
+        return getStringCookieTrimmed(request, name, false, null);
     }
 
     /**
@@ -443,8 +443,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringCookieTrimming(@Nullable HttpServletRequest request, @Nullable String name, @Nullable String defaultValue) {
-        return getStringCookieTrimming(request, name, false, defaultValue);
+    public static String getStringCookieTrimmed(@Nullable HttpServletRequest request, @Nullable String name, @Nullable String defaultValue) {
+        return getStringCookieTrimmed(request, name, false, defaultValue);
     }
 
     /**
@@ -457,8 +457,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringCookieTrimming(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull) {
-        return getStringCookieTrimming(request, name, emptyAsNull, null);
+    public static String getStringCookieTrimmed(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull) {
+        return getStringCookieTrimmed(request, name, emptyAsNull, null);
     }
 
     /**
@@ -472,7 +472,7 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringCookieTrimming(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String defaultValue) {
+    public static String getStringCookieTrimmed(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String defaultValue) {
         if (request == null || StringUtils.isBlank(name)) {
             return defaultValue;
         }
@@ -550,7 +550,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Boolean getBooleanHeader(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Boolean defaultValue) {
-        return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(getStringHeaderTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(getStringHeaderTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -609,7 +609,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Double getDoubleHeader(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Double defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(getStringHeaderTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(getStringHeaderTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -668,7 +668,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Float getFloatHeader(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Float defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(getStringHeaderTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(getStringHeaderTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -727,7 +727,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Integer getIntegerHeader(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Integer defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(getStringHeaderTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(getStringHeaderTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -786,7 +786,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Long getLongHeader(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Long defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(getStringHeaderTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(getStringHeaderTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -845,7 +845,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Short getShortHeader(@Nullable HttpServletRequest request, @Nullable String name, @Nullable Short defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(getStringHeaderTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(getStringHeaderTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -945,8 +945,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringHeaderTrimming(@Nullable HttpServletRequest request, @Nullable String name) {
-        return getStringHeaderTrimming(request, name, false, null);
+    public static String getStringHeaderTrimmed(@Nullable HttpServletRequest request, @Nullable String name) {
+        return getStringHeaderTrimmed(request, name, false, null);
     }
 
     /**
@@ -959,8 +959,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringHeaderTrimming(@Nullable HttpServletRequest request, @Nullable String name, @Nullable String defaultValue) {
-        return getStringHeaderTrimming(request, name, false, defaultValue);
+    public static String getStringHeaderTrimmed(@Nullable HttpServletRequest request, @Nullable String name, @Nullable String defaultValue) {
+        return getStringHeaderTrimmed(request, name, false, defaultValue);
     }
 
     /**
@@ -973,8 +973,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringHeaderTrimming(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull) {
-        return getStringHeaderTrimming(request, name, emptyAsNull, null);
+    public static String getStringHeaderTrimmed(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull) {
+        return getStringHeaderTrimmed(request, name, emptyAsNull, null);
     }
 
     /**
@@ -988,7 +988,7 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringHeaderTrimming(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String defaultValue) {
+    public static String getStringHeaderTrimmed(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String defaultValue) {
         if (request == null || StringUtils.isBlank(name)) {
             return defaultValue;
         }
@@ -1005,8 +1005,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringHeadersTrimming(@Nullable HttpServletRequest request, @Nullable String name) {
-        return getStringHeadersTrimming(request, name, false, null);
+    public static String[] getStringHeadersTrimmed(@Nullable HttpServletRequest request, @Nullable String name) {
+        return getStringHeadersTrimmed(request, name, false, null);
     }
 
     /**
@@ -1019,8 +1019,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringHeadersTrimming(@Nullable HttpServletRequest request, @Nullable String name, @Nullable String[] defaultValues) {
-        return getStringHeadersTrimming(request, name, false, defaultValues);
+    public static String[] getStringHeadersTrimmed(@Nullable HttpServletRequest request, @Nullable String name, @Nullable String[] defaultValues) {
+        return getStringHeadersTrimmed(request, name, false, defaultValues);
     }
 
     /**
@@ -1033,8 +1033,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringHeadersTrimming(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull) {
-        return getStringHeadersTrimming(request, name, emptyAsNull, null);
+    public static String[] getStringHeadersTrimmed(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull) {
+        return getStringHeadersTrimmed(request, name, emptyAsNull, null);
     }
 
     /**
@@ -1048,7 +1048,7 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringHeadersTrimming(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String[] defaultValues) {
+    public static String[] getStringHeadersTrimmed(@Nullable HttpServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String[] defaultValues) {
         if (request == null || StringUtils.isBlank(name)) {
             return defaultValues;
         }
@@ -1131,7 +1131,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Boolean getBooleanParameter(@Nullable ServletRequest request, @Nullable String name, @Nullable Boolean defaultValue) {
-        return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(getStringParameterTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(BooleanUtils.toBooleanObject(getStringParameterTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -1190,7 +1190,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Double getDoubleParameter(@Nullable ServletRequest request, @Nullable String name, @Nullable Double defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(getStringParameterTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toDouble(getStringParameterTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -1249,7 +1249,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Float getFloatParameter(@Nullable ServletRequest request, @Nullable String name, @Nullable Float defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(getStringParameterTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toFloat(getStringParameterTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -1308,7 +1308,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Integer getIntegerParameter(@Nullable ServletRequest request, @Nullable String name, @Nullable Integer defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(getStringParameterTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toInteger(getStringParameterTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -1367,7 +1367,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Long getLongParameter(@Nullable ServletRequest request, @Nullable String name, @Nullable Long defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(getStringParameterTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toLong(getStringParameterTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -1426,7 +1426,7 @@ public abstract class RequestParamWraps {
      */
     @Nullable
     public static Short getShortParameter(@Nullable ServletRequest request, @Nullable String name, @Nullable Short defaultValue) {
-        return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(getStringParameterTrimming(request, name)), defaultValue);
+        return ObjectUtils.getIfNull(NumberUtilsWraps.toShort(getStringParameterTrimmed(request, name)), defaultValue);
     }
 
     /**
@@ -1526,8 +1526,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringParameterTrimming(@Nullable ServletRequest request, @Nullable String name) {
-        return getStringParameterTrimming(request, name, false, null);
+    public static String getStringParameterTrimmed(@Nullable ServletRequest request, @Nullable String name) {
+        return getStringParameterTrimmed(request, name, false, null);
     }
 
     /**
@@ -1540,8 +1540,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringParameterTrimming(@Nullable ServletRequest request, @Nullable String name, @Nullable String defaultValue) {
-        return getStringParameterTrimming(request, name, false, defaultValue);
+    public static String getStringParameterTrimmed(@Nullable ServletRequest request, @Nullable String name, @Nullable String defaultValue) {
+        return getStringParameterTrimmed(request, name, false, defaultValue);
     }
 
     /**
@@ -1554,8 +1554,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringParameterTrimming(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull) {
-        return getStringParameterTrimming(request, name, emptyAsNull, null);
+    public static String getStringParameterTrimmed(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull) {
+        return getStringParameterTrimmed(request, name, emptyAsNull, null);
     }
 
     /**
@@ -1569,7 +1569,7 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String getStringParameterTrimming(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String defaultValue) {
+    public static String getStringParameterTrimmed(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String defaultValue) {
         if (request == null || StringUtils.isBlank(name)) {
             return defaultValue;
         }
@@ -1587,8 +1587,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringParametersTrimming(@Nullable ServletRequest request, @Nullable String name) {
-        return getStringParametersTrimming(request, name, false, null);
+    public static String[] getStringParametersTrimmed(@Nullable ServletRequest request, @Nullable String name) {
+        return getStringParametersTrimmed(request, name, false, null);
     }
 
     /**
@@ -1601,8 +1601,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringParametersTrimming(@Nullable ServletRequest request, @Nullable String name, @Nullable String[] defaultValues) {
-        return getStringParametersTrimming(request, name, false, defaultValues);
+    public static String[] getStringParametersTrimmed(@Nullable ServletRequest request, @Nullable String name, @Nullable String[] defaultValues) {
+        return getStringParametersTrimmed(request, name, false, defaultValues);
     }
 
     /**
@@ -1615,8 +1615,8 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringParametersTrimming(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull) {
-        return getStringParametersTrimming(request, name, emptyAsNull, null);
+    public static String[] getStringParametersTrimmed(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull) {
+        return getStringParametersTrimmed(request, name, emptyAsNull, null);
     }
 
     /**
@@ -1630,7 +1630,7 @@ public abstract class RequestParamWraps {
      * @return The result of the operation
      */
     @Nullable
-    public static String[] getStringParametersTrimming(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String[] defaultValues) {
+    public static String[] getStringParametersTrimmed(@Nullable ServletRequest request, @Nullable String name, boolean emptyAsNull, @Nullable String[] defaultValues) {
         if (request == null || StringUtils.isBlank(name)) {
             return defaultValues;
         }

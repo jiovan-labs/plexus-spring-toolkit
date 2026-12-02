@@ -135,9 +135,9 @@ public class AccountPasswordAuthenticationFilter extends UsernamePasswordAuthent
      */
     @Nullable
     protected String obtainUsername(@Nonnull HttpServletRequest request) {
-        String result = RequestParamWraps.getStringParameterTrimming(request, super.getUsernameParameter());
+        String result = RequestParamWraps.getStringParameterTrimmed(request, super.getUsernameParameter());
         if (StringUtils.isEmpty(result) && restCompatible) {
-            String content = WebUtilsWraps.getContentAsStringTrimmingQuietly(request, true);
+            String content = WebUtilsWraps.getContentAsStringTrimmedQuietly(request, true);
             content = RegExUtils.removeAll(content, RegexVariantConst.LINE_SEPARATOR);
             content = RegExUtils.replaceAll(content, RegexVariantConst.COMMA_CURLY_BRACKET, CharUtils.toString(CharVariantConst.CURLY_BRACKET_RIGHT));
             result = JsonParserWraps.findNodeValueAsString(content, super.getUsernameParameter(), beanFactory);
@@ -154,9 +154,9 @@ public class AccountPasswordAuthenticationFilter extends UsernamePasswordAuthent
      */
     @Nullable
     protected String obtainPassword(@Nonnull HttpServletRequest request) {
-        String result = RequestParamWraps.getStringParameterTrimming(request, super.getPasswordParameter());
+        String result = RequestParamWraps.getStringParameterTrimmed(request, super.getPasswordParameter());
         if (StringUtils.isEmpty(result) && restCompatible) {
-            String content = WebUtilsWraps.getContentAsStringTrimmingQuietly(request, true);
+            String content = WebUtilsWraps.getContentAsStringTrimmedQuietly(request, true);
             content = RegExUtils.removeAll(content, RegexVariantConst.LINE_SEPARATOR);
             content = RegExUtils.replaceAll(content, RegexVariantConst.COMMA_CURLY_BRACKET, CharUtils.toString(CharVariantConst.CURLY_BRACKET_RIGHT));
             result = JsonParserWraps.findNodeValueAsString(content, super.getPasswordParameter(), beanFactory);

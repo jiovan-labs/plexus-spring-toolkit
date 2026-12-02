@@ -233,8 +233,8 @@ public abstract class AmqpUtilsWraps {
      * @return The filtered headers, or {@code null} when empty
      */
     @Nullable
-    public static Map<String, Object> getHeadersExcluding(@Nullable Message message, @Nullable String... headers) {
-        return getHeadersExcluding(message, ArrayUtilsWraps.asList(headers));
+    public static Map<String, Object> getHeadersExclusive(@Nullable Message message, @Nullable String... headers) {
+        return getHeadersExclusive(message, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -246,7 +246,7 @@ public abstract class AmqpUtilsWraps {
      * @return The filtered headers, or {@code null} when empty
      */
     @Nullable
-    public static Map<String, Object> getHeadersExcluding(@Nullable Message message, @Nullable Collection<String> headers) {
+    public static Map<String, Object> getHeadersExclusive(@Nullable Message message, @Nullable Collection<String> headers) {
         Map<String, Object> result = getHeaders(message);
         MapPlainWraps.removeByKeys(result, headers);
         return CollectionUtils.isEmpty(result) ? null : result;
@@ -260,8 +260,8 @@ public abstract class AmqpUtilsWraps {
      * @return The filtered headers, or {@code null} when empty
      */
     @Nullable
-    public static Map<String, Object> getHeadersExcludingDelay(@Nullable Message message) {
-        return getHeadersExcluding(message, MessageProperties.X_DELAY, AmqpHeaderConst.X_DELAYED_TIMES);
+    public static Map<String, Object> getHeadersExclusiveDelay(@Nullable Message message) {
+        return getHeadersExclusive(message, MessageProperties.X_DELAY, AmqpHeaderConst.X_DELAYED_TIMES);
     }
 
     /**
@@ -273,8 +273,8 @@ public abstract class AmqpUtilsWraps {
      * @return The filtered headers, or {@code null} when empty
      */
     @Nullable
-    public static Map<String, Object> getHeadersIncluding(@Nullable Message message, @Nullable String... headers) {
-        return getHeadersIncluding(message, ArrayUtilsWraps.asList(headers));
+    public static Map<String, Object> getHeadersInclusive(@Nullable Message message, @Nullable String... headers) {
+        return getHeadersInclusive(message, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -286,7 +286,7 @@ public abstract class AmqpUtilsWraps {
      * @return The filtered headers, or {@code null} when empty
      */
     @Nullable
-    public static Map<String, Object> getHeadersIncluding(@Nullable Message message, @Nullable Collection<String> headers) {
+    public static Map<String, Object> getHeadersInclusive(@Nullable Message message, @Nullable Collection<String> headers) {
         Map<String, Object> result = getHeaders(message);
         MapPlainWraps.removeIfKey(result, key -> !StringUtilsWraps.equalsAny(key, headers));
         return CollectionUtils.isEmpty(result) ? null : result;

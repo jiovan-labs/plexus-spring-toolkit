@@ -422,7 +422,7 @@ public abstract class WebUtilsWraps {
      *
      * @throws IOException If the operation fails
      */
-    public static String getContentAsStringTrimming(@Nullable HttpServletRequest request, boolean emptyAsNull) throws IOException {
+    public static String getContentAsStringTrimmed(@Nullable HttpServletRequest request, boolean emptyAsNull) throws IOException {
         if (request == null) {
             return null;
         }
@@ -439,9 +439,9 @@ public abstract class WebUtilsWraps {
      * @return The trimmed request body, or {@code null}
      */
     @Nullable
-    public static String getContentAsStringTrimmingQuietly(@Nullable HttpServletRequest request, boolean emptyAsNull) {
+    public static String getContentAsStringTrimmedQuietly(@Nullable HttpServletRequest request, boolean emptyAsNull) {
         try {
-            return getContentAsStringTrimming(request, emptyAsNull);
+            return getContentAsStringTrimmed(request, emptyAsNull);
         } catch (IOException ignored) {
         }
         return null;

@@ -42,8 +42,8 @@ public abstract class RequestPopulateWraps {
      *
      * @param bean The given bean
      */
-    public static void populateContextRequestParametersToBean(@Nullable Object bean) {
-        populateContextRequestParametersToBean(bean, false, false, false, (Collection<String>) null);
+    public static void popContextRequestParametersToBean(@Nullable Object bean) {
+        popContextRequestParametersToBean(bean, false, false, false, (Collection<String>) null);
     }
 
     /**
@@ -52,19 +52,8 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param emptyAsNull The given emptyAsNull
      */
-    public static void populateContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull) {
-        populateContextRequestParametersToBean(bean, emptyAsNull, false, false, (Collection<String>) null);
-    }
-
-    /**
-     * Populate context request parameters to bean.
-     *
-     * @param bean The given bean
-     * @param emptyAsNull The given emptyAsNull
-     * @param includePayload The given includePayload
-     */
-    public static void populateContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload) {
-        populateContextRequestParametersToBean(bean, emptyAsNull, includePayload, false, (Collection<String>) null);
+    public static void popContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull) {
+        popContextRequestParametersToBean(bean, emptyAsNull, false, false, (Collection<String>) null);
     }
 
     /**
@@ -73,10 +62,9 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
-     * @param unwrapSingleArray The given unwrapSingleArray
      */
-    public static void populateContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
-        populateContextRequestParametersToBean(bean, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
+    public static void popContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload) {
+        popContextRequestParametersToBean(bean, emptyAsNull, includePayload, false, (Collection<String>) null);
     }
 
     /**
@@ -86,10 +74,9 @@ public abstract class RequestPopulateWraps {
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
      * @param unwrapSingleArray The given unwrapSingleArray
-     * @param ignoredFields The given ignoredFields
      */
-    public static void populateContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
-        populateContextRequestParametersToBean(bean, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
+        popContextRequestParametersToBean(bean, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
     }
 
     /**
@@ -101,8 +88,21 @@ public abstract class RequestPopulateWraps {
      * @param unwrapSingleArray The given unwrapSingleArray
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
-        populateRequestParametersToBean(bean, WebUtilsWraps.getContextServletRequest(), emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
+    public static void popContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
+        popContextRequestParametersToBean(bean, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    }
+
+    /**
+     * Populate context request parameters to bean.
+     *
+     * @param bean The given bean
+     * @param emptyAsNull The given emptyAsNull
+     * @param includePayload The given includePayload
+     * @param unwrapSingleArray The given unwrapSingleArray
+     * @param ignoredFields The given ignoredFields
+     */
+    public static void popContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
+        popRequestParametersToBean(bean, WebUtilsWraps.getContextServletRequest(), emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
     }
 
     /**
@@ -110,8 +110,8 @@ public abstract class RequestPopulateWraps {
      *
      * @param bean The given bean
      */
-    public static void populateContextRequestParametersToBeanSheared(@Nullable Object bean) {
-        populateContextRequestParametersToBeanSheared(bean, false, false, false, (Collection<String>) null);
+    public static void popContextRequestParametersToBeanSheared(@Nullable Object bean) {
+        popContextRequestParametersToBeanSheared(bean, false, false, false, (Collection<String>) null);
     }
 
     /**
@@ -120,8 +120,8 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param emptyAsNull The given emptyAsNull
      */
-    public static void populateContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull) {
-        populateContextRequestParametersToBeanSheared(bean, emptyAsNull, false, false, (Collection<String>) null);
+    public static void popContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull) {
+        popContextRequestParametersToBeanSheared(bean, emptyAsNull, false, false, (Collection<String>) null);
     }
 
     /**
@@ -131,8 +131,8 @@ public abstract class RequestPopulateWraps {
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
      */
-    public static void populateContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload) {
-        populateContextRequestParametersToBeanSheared(bean, emptyAsNull, includePayload, false, (Collection<String>) null);
+    public static void popContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload) {
+        popContextRequestParametersToBeanSheared(bean, emptyAsNull, includePayload, false, (Collection<String>) null);
     }
 
     /**
@@ -143,8 +143,8 @@ public abstract class RequestPopulateWraps {
      * @param includePayload The given includePayload
      * @param unwrapSingleArray The given unwrapSingleArray
      */
-    public static void populateContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
-        populateContextRequestParametersToBeanSheared(bean, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
+    public static void popContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
+        popContextRequestParametersToBeanSheared(bean, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
     }
 
     /**
@@ -156,8 +156,8 @@ public abstract class RequestPopulateWraps {
      * @param unwrapSingleArray The given unwrapSingleArray
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
-        populateContextRequestParametersToBeanSheared(bean, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
+        popContextRequestParametersToBeanSheared(bean, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
     }
 
     /**
@@ -169,8 +169,8 @@ public abstract class RequestPopulateWraps {
      * @param unwrapSingleArray The given unwrapSingleArray
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
-        populateRequestParametersToBeanSheared(bean, WebUtilsWraps.getContextServletRequest(), emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
+    public static void popContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
+        popRequestParametersToBeanSheared(bean, WebUtilsWraps.getContextServletRequest(), emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
     }
 
     /**
@@ -179,19 +179,8 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param params The parameters, may be {@code null}
      */
-    public static void populateParametersToBean(@Nullable Object bean, @Nullable Map<String, Object> params) {
-        populateParametersToBean(bean, params, (Collection<String>) null);
-    }
-
-    /**
-     * Populate parameters to bean.
-     *
-     * @param bean The given bean
-     * @param params The parameters, may be {@code null}
-     * @param ignoredFields The given ignoredFields
-     */
-    public static void populateParametersToBean(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable String... ignoredFields) {
-        populateParametersToBean(bean, params, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popParametersToBean(@Nullable Object bean, @Nullable Map<String, Object> params) {
+        popParametersToBean(bean, params, (Collection<String>) null);
     }
 
     /**
@@ -201,7 +190,18 @@ public abstract class RequestPopulateWraps {
      * @param params The parameters, may be {@code null}
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateParametersToBean(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable Collection<String> ignoredFields) {
+    public static void popParametersToBean(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable String... ignoredFields) {
+        popParametersToBean(bean, params, ArrayUtilsWraps.asList(ignoredFields));
+    }
+
+    /**
+     * Populate parameters to bean.
+     *
+     * @param bean The given bean
+     * @param params The parameters, may be {@code null}
+     * @param ignoredFields The given ignoredFields
+     */
+    public static void popParametersToBean(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable Collection<String> ignoredFields) {
         if (bean == null || MapPlainWraps.isEmpty(params)) {
             return;
         }
@@ -218,8 +218,8 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param params The parameters, may be {@code null}
      */
-    public static void populateParametersToBeanSheared(@Nullable Object bean, @Nullable Map<String, Object> params) {
-        populateParametersToBeanSheared(bean, params, (Collection<String>) null);
+    public static void popParametersToBeanSheared(@Nullable Object bean, @Nullable Map<String, Object> params) {
+        popParametersToBeanSheared(bean, params, (Collection<String>) null);
     }
 
     /**
@@ -229,8 +229,8 @@ public abstract class RequestPopulateWraps {
      * @param params The parameters, may be {@code null}
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateParametersToBeanSheared(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable String... ignoredFields) {
-        populateParametersToBeanSheared(bean, params, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popParametersToBeanSheared(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable String... ignoredFields) {
+        popParametersToBeanSheared(bean, params, ArrayUtilsWraps.asList(ignoredFields));
     }
 
     /**
@@ -240,13 +240,13 @@ public abstract class RequestPopulateWraps {
      * @param params The parameters, may be {@code null}
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateParametersToBeanSheared(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable Collection<String> ignoredFields) {
+    public static void popParametersToBeanSheared(@Nullable Object bean, @Nullable Map<String, Object> params, @Nullable Collection<String> ignoredFields) {
         if (bean == null || MapPlainWraps.isEmpty(params)) {
             return;
         }
         Set<String> ignores = CollectionPlainWraps.newHashSetIfNull(ignoredFields);
         CollectionPlainWraps.addAllIfNotBlank(ignores, ReflectionUtilsWraps.getFieldNamesWithAnyAnnotationsToSet(bean.getClass(), BeanCopierConst.IGNORABLE_ANNOTATIONS));
-        populateParametersToBean(bean, params, ignores);
+        popParametersToBean(bean, params, ignores);
     }
 
     /**
@@ -255,19 +255,8 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param request The HTTP request, may be {@code null}
      */
-    public static void populateRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request) {
-        populateRequestParametersToBean(bean, request, false, false, false, (Collection<String>) null);
-    }
-
-    /**
-     * Populate request parameters to bean.
-     *
-     * @param bean The given bean
-     * @param request The HTTP request, may be {@code null}
-     * @param emptyAsNull The given emptyAsNull
-     */
-    public static void populateRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull) {
-        populateRequestParametersToBean(bean, request, emptyAsNull, false, false, (Collection<String>) null);
+    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request) {
+        popRequestParametersToBean(bean, request, false, false, false, (Collection<String>) null);
     }
 
     /**
@@ -276,10 +265,9 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param request The HTTP request, may be {@code null}
      * @param emptyAsNull The given emptyAsNull
-     * @param includePayload The given includePayload
      */
-    public static void populateRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload) {
-        populateRequestParametersToBean(bean, request, emptyAsNull, includePayload, false, (Collection<String>) null);
+    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull) {
+        popRequestParametersToBean(bean, request, emptyAsNull, false, false, (Collection<String>) null);
     }
 
     /**
@@ -289,10 +277,9 @@ public abstract class RequestPopulateWraps {
      * @param request The HTTP request, may be {@code null}
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
-     * @param unwrapSingleArray The given unwrapSingleArray
      */
-    public static void populateRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
-        populateRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
+    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload) {
+        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, false, (Collection<String>) null);
     }
 
     /**
@@ -303,10 +290,9 @@ public abstract class RequestPopulateWraps {
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
      * @param unwrapSingleArray The given unwrapSingleArray
-     * @param ignoredFields The given ignoredFields
      */
-    public static void populateRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
-        populateRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
+        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
     }
 
     /**
@@ -319,7 +305,21 @@ public abstract class RequestPopulateWraps {
      * @param unwrapSingleArray The given unwrapSingleArray
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
+    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
+        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    }
+
+    /**
+     * Populate request parameters to bean.
+     *
+     * @param bean The given bean
+     * @param request The HTTP request, may be {@code null}
+     * @param emptyAsNull The given emptyAsNull
+     * @param includePayload The given includePayload
+     * @param unwrapSingleArray The given unwrapSingleArray
+     * @param ignoredFields The given ignoredFields
+     */
+    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
         if (ObjectUtils.anyNull(bean, request)) {
             return;
         }
@@ -339,8 +339,8 @@ public abstract class RequestPopulateWraps {
      * @param bean The given bean
      * @param request The HTTP request, may be {@code null}
      */
-    public static void populateRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request) {
-        populateRequestParametersToBeanSheared(bean, request, false, false, false, (Collection<String>) null);
+    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request) {
+        popRequestParametersToBeanSheared(bean, request, false, false, false, (Collection<String>) null);
     }
 
     /**
@@ -350,20 +350,8 @@ public abstract class RequestPopulateWraps {
      * @param request The HTTP request, may be {@code null}
      * @param emptyAsNull The given emptyAsNull
      */
-    public static void populateRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull) {
-        populateRequestParametersToBeanSheared(bean, request, emptyAsNull, false, false, (Collection<String>) null);
-    }
-
-    /**
-     * Populate request parameters to bean sheared.
-     *
-     * @param bean The given bean
-     * @param request The HTTP request, may be {@code null}
-     * @param emptyAsNull The given emptyAsNull
-     * @param includePayload The given includePayload
-     */
-    public static void populateRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload) {
-        populateRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, false, (Collection<String>) null);
+    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull) {
+        popRequestParametersToBeanSheared(bean, request, emptyAsNull, false, false, (Collection<String>) null);
     }
 
     /**
@@ -373,10 +361,9 @@ public abstract class RequestPopulateWraps {
      * @param request The HTTP request, may be {@code null}
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
-     * @param unwrapSingleArray The given unwrapSingleArray
      */
-    public static void populateRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
-        populateRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
+    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload) {
+        popRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, false, (Collection<String>) null);
     }
 
     /**
@@ -387,10 +374,9 @@ public abstract class RequestPopulateWraps {
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
      * @param unwrapSingleArray The given unwrapSingleArray
-     * @param ignoredFields The given ignoredFields
      */
-    public static void populateRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
-        populateRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
+        popRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
     }
 
     /**
@@ -403,12 +389,26 @@ public abstract class RequestPopulateWraps {
      * @param unwrapSingleArray The given unwrapSingleArray
      * @param ignoredFields The given ignoredFields
      */
-    public static void populateRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
+    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
+        popRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    }
+
+    /**
+     * Populate request parameters to bean sheared.
+     *
+     * @param bean The given bean
+     * @param request The HTTP request, may be {@code null}
+     * @param emptyAsNull The given emptyAsNull
+     * @param includePayload The given includePayload
+     * @param unwrapSingleArray The given unwrapSingleArray
+     * @param ignoredFields The given ignoredFields
+     */
+    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
         if (ObjectUtils.anyNull(bean, request)) {
             return;
         }
         Set<String> ignores = CollectionPlainWraps.newHashSetIfNull(ignoredFields);
         CollectionPlainWraps.addAllIfNotBlank(ignores, ReflectionUtilsWraps.getFieldNamesWithAnyAnnotationsToSet(bean.getClass(), BeanCopierConst.IGNORABLE_ANNOTATIONS));
-        populateRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ignores);
+        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ignores);
     }
 }

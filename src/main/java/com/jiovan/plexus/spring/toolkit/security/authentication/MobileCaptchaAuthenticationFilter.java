@@ -173,9 +173,9 @@ public class MobileCaptchaAuthenticationFilter extends AbstractAuthenticationPro
      */
     @SuppressWarnings("DuplicatedCode")
     protected String obtainMobile(@Nonnull HttpServletRequest request) {
-        String result = RequestParamWraps.getStringParameterTrimming(request, mobileParameter);
+        String result = RequestParamWraps.getStringParameterTrimmed(request, mobileParameter);
         if (StringUtils.isEmpty(result) && restCompatible) {
-            String content = WebUtilsWraps.getContentAsStringTrimmingQuietly(request, true);
+            String content = WebUtilsWraps.getContentAsStringTrimmedQuietly(request, true);
             content = RegExUtils.removeAll(content, RegexVariantConst.LINE_SEPARATOR);
             content = RegExUtils.replaceAll(content, RegexVariantConst.COMMA_CURLY_BRACKET, CharUtils.toString(CharVariantConst.CURLY_BRACKET_RIGHT));
             result = JsonParserWraps.findNodeValueAsString(content, mobileParameter, beanFactory);
@@ -192,9 +192,9 @@ public class MobileCaptchaAuthenticationFilter extends AbstractAuthenticationPro
      */
     @SuppressWarnings("DuplicatedCode")
     protected String obtainCaptcha(@Nonnull HttpServletRequest request) {
-        String result = RequestParamWraps.getStringParameterTrimming(request, captchaParameter);
+        String result = RequestParamWraps.getStringParameterTrimmed(request, captchaParameter);
         if (StringUtils.isEmpty(result) && restCompatible) {
-            String content = WebUtilsWraps.getContentAsStringTrimmingQuietly(request, true);
+            String content = WebUtilsWraps.getContentAsStringTrimmedQuietly(request, true);
             content = RegExUtils.removeAll(content, RegexVariantConst.LINE_SEPARATOR);
             content = RegExUtils.replaceAll(content, RegexVariantConst.COMMA_CURLY_BRACKET, CharUtils.toString(CharVariantConst.CURLY_BRACKET_RIGHT));
             result = JsonParserWraps.findNodeValueAsString(content, captchaParameter, beanFactory);
@@ -210,9 +210,9 @@ public class MobileCaptchaAuthenticationFilter extends AbstractAuthenticationPro
      * @return The result of the operation
      */
     protected String obtainDial(@Nonnull HttpServletRequest request) {
-        String result = RequestParamWraps.getStringParameterTrimming(request, dialParameter);
+        String result = RequestParamWraps.getStringParameterTrimmed(request, dialParameter);
         if (StringUtils.isEmpty(result) && restCompatible) {
-            String content = WebUtilsWraps.getContentAsStringTrimmingQuietly(request, true);
+            String content = WebUtilsWraps.getContentAsStringTrimmedQuietly(request, true);
             result = JsonParserWraps.findNodeValueAsString(content, dialParameter, beanFactory);
         }
         return result;

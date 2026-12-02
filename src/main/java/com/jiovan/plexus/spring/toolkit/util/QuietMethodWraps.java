@@ -375,9 +375,9 @@ public abstract class QuietMethodWraps {
             DefaultParameterNameDiscoverer discoverer = new DefaultParameterNameDiscoverer();
             String[] names = discoverer.getParameterNames(method);
             if (ArrayUtils.isEmpty(names)) {
-                ArrayUtilsWraps.forEachIndexing(types, (index, item) -> nameTypes.put(String.format("arg%d", index), item));    // $NON-NLS-1$
+                ArrayUtilsWraps.forEachIndexed(types, (index, item) -> nameTypes.put(String.format("arg%d", index), item));    // $NON-NLS-1$
             } else {
-                ArrayUtilsWraps.forEachIndexing(types, (index, item) -> {
+                ArrayUtilsWraps.forEachIndexed(types, (index, item) -> {
                     String name = StringUtils.defaultIfBlank(ArrayUtils.get(names, index), String.format("arg%d", index));    // $NON-NLS-1$
                     while (MapPlainWraps.containsKey(nameTypes, name)) {
                         name = StringUtils.lowerCase(RandomStringUtils.secure().next(6));

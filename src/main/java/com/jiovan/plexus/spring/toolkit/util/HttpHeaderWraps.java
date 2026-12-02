@@ -249,7 +249,7 @@ public abstract class HttpHeaderWraps {
      * @return The collected headers, or {@code null} when empty
      */
     public static HttpHeaders getHeaders(@Nullable HttpServletRequest request) {
-        return getHeadersExcluding(request, (Collection<String>) null);
+        return getHeadersExclusive(request, (Collection<String>) null);
     }
 
     /**
@@ -260,7 +260,7 @@ public abstract class HttpHeaderWraps {
      * @return The collected headers, or {@code null} when empty
      */
     public static HttpHeaders getHeaders(@Nullable HttpServletResponse response) {
-        return getHeadersExcluding(response, (Collection<String>) null);
+        return getHeadersExclusive(response, (Collection<String>) null);
     }
 
     /**
@@ -271,8 +271,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncluding(@Nullable HttpServletRequest request, @Nullable String... headers) {
-        return getHeadersIncluding(request, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersInclusive(@Nullable HttpServletRequest request, @Nullable String... headers) {
+        return getHeadersInclusive(request, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -283,7 +283,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncluding(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersInclusive(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
         if (request == null || CollectionUtils.isEmpty(headers)) {
             return null;
         }
@@ -300,8 +300,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncluding(@Nullable HttpServletResponse response, @Nullable String... headers) {
-        return getHeadersIncluding(response, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersInclusive(@Nullable HttpServletResponse response, @Nullable String... headers) {
+        return getHeadersInclusive(response, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -312,7 +312,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncluding(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersInclusive(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
         if (response == null || CollectionUtils.isEmpty(headers)) {
             return null;
         }
@@ -329,8 +329,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncludingIgnoreCase(@Nullable HttpServletRequest request, @Nullable String... headers) {
-        return getHeadersIncludingIgnoreCase(request, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersInclusiveIgnoreCase(@Nullable HttpServletRequest request, @Nullable String... headers) {
+        return getHeadersInclusiveIgnoreCase(request, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -341,7 +341,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncludingIgnoreCase(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersInclusiveIgnoreCase(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
         if (request == null || CollectionUtils.isEmpty(headers)) {
             return null;
         }
@@ -358,8 +358,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncludingIgnoreCase(@Nullable HttpServletResponse response, @Nullable String... headers) {
-        return getHeadersIncludingIgnoreCase(response, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersInclusiveIgnoreCase(@Nullable HttpServletResponse response, @Nullable String... headers) {
+        return getHeadersInclusiveIgnoreCase(response, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -370,7 +370,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersIncludingIgnoreCase(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersInclusiveIgnoreCase(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
         if (response == null || CollectionUtils.isEmpty(headers)) {
             return null;
         }
@@ -387,8 +387,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcluding(@Nullable HttpServletRequest request, @Nullable String... headers) {
-        return getHeadersExcluding(request, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersExclusive(@Nullable HttpServletRequest request, @Nullable String... headers) {
+        return getHeadersExclusive(request, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -399,7 +399,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcluding(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersExclusive(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
         if (request == null) {
             return null;
         }
@@ -416,8 +416,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcluding(@Nullable HttpServletResponse response, @Nullable String... headers) {
-        return getHeadersExcluding(response, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersExclusive(@Nullable HttpServletResponse response, @Nullable String... headers) {
+        return getHeadersExclusive(response, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -428,7 +428,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcluding(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersExclusive(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
         if (response == null) {
             return null;
         }
@@ -445,8 +445,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcludingIgnoreCase(@Nullable HttpServletRequest request, @Nullable String... headers) {
-        return getHeadersExcludingIgnoreCase(request, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersExclusiveIgnoreCase(@Nullable HttpServletRequest request, @Nullable String... headers) {
+        return getHeadersExclusiveIgnoreCase(request, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -457,7 +457,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcludingIgnoreCase(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersExclusiveIgnoreCase(@Nullable HttpServletRequest request, @Nullable Collection<String> headers) {
         if (request == null) {
             return null;
         }
@@ -474,8 +474,8 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcludingIgnoreCase(@Nullable HttpServletResponse response, @Nullable String... headers) {
-        return getHeadersExcludingIgnoreCase(response, ArrayUtilsWraps.asList(headers));
+    public static HttpHeaders getHeadersExclusiveIgnoreCase(@Nullable HttpServletResponse response, @Nullable String... headers) {
+        return getHeadersExclusiveIgnoreCase(response, ArrayUtilsWraps.asList(headers));
     }
 
     /**
@@ -486,7 +486,7 @@ public abstract class HttpHeaderWraps {
      *
      * @return The filtered headers, or {@code null} when empty
      */
-    public static HttpHeaders getHeadersExcludingIgnoreCase(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
+    public static HttpHeaders getHeadersExclusiveIgnoreCase(@Nullable HttpServletResponse response, @Nullable Collection<String> headers) {
         if (response == null) {
             return null;
         }
