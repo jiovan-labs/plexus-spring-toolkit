@@ -27,16 +27,20 @@ package com.jiovan.plexus.spring.toolkit.constant;
 public abstract class MiscMessageConst {
     private static final String PREFIX = "MiscMessage.";    // $NON-NLS-1$
 
+    public static final String LOADING = PREFIX + "loading";    // $NON-NLS-1$
     public static final String CONNECT_TIMEOUT_TRY = PREFIX + "connectTimeoutTry";    // $NON-NLS-1$
     public static final String MALICIOUS_ACCESS_LOG = PREFIX + "maliciousAccessLog";    // $NON-NLS-1$
     public static final String NETWORK_UNSTABLE_TRY = PREFIX + "networkUnstableTry";    // $NON-NLS-1$
     public static final String SERVER_ERROR_TRY = PREFIX + "serverErrorTry";    // $NON-NLS-1$
     public static final String SOMETHING_ERROR_TRY = PREFIX + "somethingErrorTry";    // $NON-NLS-1$
     public static final String TRY_LATER = PREFIX + "tryAgainLater";    // $NON-NLS-1$
-    public static final String LOADING = PREFIX + "loading";    // $NON-NLS-1$
+    public static final String UPLOAD_SERVER_ERROR = PREFIX + "uploadServerError";    // $NON-NLS-1$
     public static final String WAIT_FIRST_TIME = PREFIX + "waitFirstTime";    // $NON-NLS-1$
     public static final String WAIT_FEW_SECONDS = PREFIX + "waitFewSeconds";    // $NON-NLS-1$
     public static final String WAIT_FEW_MINUTES = PREFIX + "waitFewMinutes";    // $NON-NLS-1$
+
     public static final String FILE_EXPORT_SUCCESS = PREFIX + "fileExportSuccess";    // $NON-NLS-1$
     public static final String FILE_EXPORT_FAILURE = PREFIX + "fileExportFailure";    // $NON-NLS-1$
+    public static final String FILE_UPLOAD_SUCCESS = PREFIX + "fileUploadSuccess";    // $NON-NLS-1$
+    public static final String FILE_UPLOAD_FAILURE = PREFIX + "fileUploadFailure";    // $NON-NLS-1$
 }
