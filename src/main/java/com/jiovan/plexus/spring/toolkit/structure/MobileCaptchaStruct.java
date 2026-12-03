@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import lombok.experimental.Accessors;
 import lombok.AllArgsConstructor;
@@ -35,6 +36,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings("unused")
 public class MobileCaptchaStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private String dial;
     private String mobile;
     private String captcha;

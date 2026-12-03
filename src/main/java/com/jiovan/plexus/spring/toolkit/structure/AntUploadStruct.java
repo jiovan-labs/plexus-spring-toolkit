@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigInteger;
 import org.springframework.http.MediaType;
@@ -39,6 +40,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings("unused")
 public class AntUploadStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private String uid;
     private String name;
     private BigInteger size;

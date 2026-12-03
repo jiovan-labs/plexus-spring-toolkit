@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +41,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings("unused")
 public class AntTableStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private Boolean success;
     private List<Map<String, Object>> data;
     private Long total = 0L;

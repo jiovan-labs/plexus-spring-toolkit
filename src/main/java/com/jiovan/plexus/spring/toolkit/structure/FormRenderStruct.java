@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
@@ -40,6 +41,9 @@ import lombok.Setter;
 @Getter
 @SuppressWarnings("unused")
 public class FormRenderStruct<T> implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private final String type = StringVariantConst.OBJECT;
 
     @Setter

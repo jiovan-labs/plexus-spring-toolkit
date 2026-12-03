@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
@@ -43,6 +44,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 public class DataTableStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     @JsonProperty(value = "draw")
     private Integer drawTimes = 0;
 

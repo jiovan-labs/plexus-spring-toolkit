@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.jiovan.plexus.common.toolkit.structure.ChildrenTreeStruct;
@@ -41,6 +42,9 @@ import lombok.NoArgsConstructor;
 @EqualsAndHashCode(callSuper = true)
 @SuppressWarnings("unused")
 public class AntMenuStruct extends ChildrenTreeStruct<AntMenuStruct> {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private String path;
     private String name;
     private String icon;

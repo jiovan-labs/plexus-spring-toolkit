@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Collection;
@@ -56,6 +57,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 public class RestResponseStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private Integer status = ResponseBodyConst.CODE_FAILURE;
     private Object data;
     private String message;

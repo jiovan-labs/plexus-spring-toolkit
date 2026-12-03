@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.lang.annotation.ElementType;
@@ -53,6 +54,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings("unused")
 public class RequestMappingStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private RequestMappingInfo mappingInfo;
     private HandlerMethod handlerMethod;
     private MultiValueMap<Class<? extends Annotation>, ElementType> mappings = new LinkedMultiValueMap<>();

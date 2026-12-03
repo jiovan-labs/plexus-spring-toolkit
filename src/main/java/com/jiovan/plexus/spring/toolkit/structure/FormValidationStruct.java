@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import jakarta.annotation.Nonnull;
@@ -44,6 +45,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings("unused")
 public class FormValidationStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private Boolean valid = Boolean.TRUE;
     private Object data;
     private String message;

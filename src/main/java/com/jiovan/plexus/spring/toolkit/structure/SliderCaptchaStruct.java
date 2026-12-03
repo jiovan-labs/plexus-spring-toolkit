@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import org.apache.commons.lang3.tuple.Pair;
 import com.jiovan.plexus.spring.toolkit.enumeration.SliderTriggerType;
@@ -39,6 +40,9 @@ import lombok.NoArgsConstructor;
 @Data
 @SuppressWarnings("unused")
 public class SliderCaptchaStruct implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private Integer x;
     private Integer y;
     private Integer duration;

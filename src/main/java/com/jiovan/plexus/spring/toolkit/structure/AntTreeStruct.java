@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.structure;
 
 
+import java.io.Serial;
 import com.jiovan.plexus.common.toolkit.structure.ChildrenTreeStruct;
 import lombok.experimental.Accessors;
 import lombok.AllArgsConstructor;
@@ -43,6 +44,9 @@ import lombok.NoArgsConstructor;
 @EqualsAndHashCode(callSuper = true)
 @SuppressWarnings("unused")
 public class AntTreeStruct extends ChildrenTreeStruct<AntTreeStruct> {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     private String key;
     private Boolean checkable;
     private Boolean disableCheckbox;
