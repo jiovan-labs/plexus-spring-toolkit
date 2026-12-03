@@ -105,7 +105,7 @@ public abstract class RequestPopulateWraps {
      * @param ignoredFields The field names to ignore, may be {@code null}
      */
     public static void popContextRequestParametersToBean(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
-        popRequestParametersToBean(bean, WebUtilsWraps.getContextServletRequest(), emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
+        popRequestParametersToBean(WebUtilsWraps.getContextServletRequest(), bean, emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
     }
 
     /**
@@ -173,7 +173,7 @@ public abstract class RequestPopulateWraps {
      * @param ignoredFields The field names to ignore, may be {@code null}
      */
     public static void popContextRequestParametersToBeanSheared(@Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
-        popRequestParametersToBeanSheared(bean, WebUtilsWraps.getContextServletRequest(), emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
+        popRequestParametersToBeanSheared(WebUtilsWraps.getContextServletRequest(), bean, emptyAsNull, includePayload, unwrapSingleArray, ignoredFields);
     }
 
     /**
@@ -255,74 +255,74 @@ public abstract class RequestPopulateWraps {
     /**
      * Populate parameters from the given request into the given bean.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      */
-    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request) {
-        popRequestParametersToBean(bean, request, false, false, false, (Collection<String>) null);
+    public static void popRequestParametersToBean(@Nullable HttpServletRequest request, @Nullable Object bean) {
+        popRequestParametersToBean(request, bean, false, false, false, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      */
-    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull) {
-        popRequestParametersToBean(bean, request, emptyAsNull, false, false, (Collection<String>) null);
+    public static void popRequestParametersToBean(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull) {
+        popRequestParametersToBean(request, bean, emptyAsNull, false, false, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
-     * @param emptyAsNull Whether to treat blank strings as {@code null}
-     * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
-     */
-    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload) {
-        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, false, (Collection<String>) null);
-    }
-
-    /**
-     * Populate parameters from the given request into the given bean.
-     *
      * @param bean The target bean to populate, may be {@code null}
-     * @param request The HTTP request, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
-     * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
      */
-    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
-        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
+    public static void popRequestParametersToBean(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload) {
+        popRequestParametersToBean(request, bean, emptyAsNull, includePayload, false, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
      * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
-     * @param ignoredFields The field names to ignore, may be {@code null}
      */
-    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
-        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popRequestParametersToBean(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
+        popRequestParametersToBean(request, bean, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
      * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
      * @param ignoredFields The field names to ignore, may be {@code null}
      */
-    public static void popRequestParametersToBean(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
+    public static void popRequestParametersToBean(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
+        popRequestParametersToBean(request, bean, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    }
+
+    /**
+     * Populate parameters from the given request into the given bean.
+     *
+     * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
+     * @param emptyAsNull Whether to treat blank strings as {@code null}
+     * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
+     * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
+     * @param ignoredFields The field names to ignore, may be {@code null}
+     */
+    public static void popRequestParametersToBean(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
         if (ObjectUtils.anyNull(bean, request)) {
             return;
         }
@@ -339,80 +339,80 @@ public abstract class RequestPopulateWraps {
     /**
      * Populate parameters from the given request into the given bean, ignoring audit, annotated and timestamp fields.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      */
-    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request) {
-        popRequestParametersToBeanSheared(bean, request, false, false, false, (Collection<String>) null);
+    public static void popRequestParametersToBeanSheared(@Nullable HttpServletRequest request, @Nullable Object bean) {
+        popRequestParametersToBeanSheared(request, bean, false, false, false, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean, ignoring audit, annotated and timestamp fields.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      */
-    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull) {
-        popRequestParametersToBeanSheared(bean, request, emptyAsNull, false, false, (Collection<String>) null);
+    public static void popRequestParametersToBeanSheared(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull) {
+        popRequestParametersToBeanSheared(request, bean, emptyAsNull, false, false, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean, ignoring audit, annotated and timestamp fields.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
-     * @param emptyAsNull Whether to treat blank strings as {@code null}
-     * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
-     */
-    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload) {
-        popRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, false, (Collection<String>) null);
-    }
-
-    /**
-     * Populate parameters from the given request into the given bean, ignoring audit, annotated and timestamp fields.
-     *
      * @param bean The target bean to populate, may be {@code null}
-     * @param request The HTTP request, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
-     * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
      */
-    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
-        popRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
+    public static void popRequestParametersToBeanSheared(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload) {
+        popRequestParametersToBeanSheared(request, bean, emptyAsNull, includePayload, false, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean, ignoring audit, annotated and timestamp fields.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
      * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
-     * @param ignoredFields The field names to ignore, may be {@code null}
      */
-    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
-        popRequestParametersToBeanSheared(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    public static void popRequestParametersToBeanSheared(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
+        popRequestParametersToBeanSheared(request, bean, emptyAsNull, includePayload, unwrapSingleArray, (Collection<String>) null);
     }
 
     /**
      * Populate parameters from the given request into the given bean, ignoring audit, annotated and timestamp fields.
      *
-     * @param bean The target bean to populate, may be {@code null}
      * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
      * @param emptyAsNull Whether to treat blank strings as {@code null}
      * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
      * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
      * @param ignoredFields The field names to ignore, may be {@code null}
      */
-    public static void popRequestParametersToBeanSheared(@Nullable Object bean, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
+    public static void popRequestParametersToBeanSheared(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable String... ignoredFields) {
+        popRequestParametersToBeanSheared(request, bean, emptyAsNull, includePayload, unwrapSingleArray, ArrayUtilsWraps.asList(ignoredFields));
+    }
+
+    /**
+     * Populate parameters from the given request into the given bean, ignoring audit, annotated and timestamp fields.
+     *
+     * @param request The HTTP request, may be {@code null}
+     * @param bean The target bean to populate, may be {@code null}
+     * @param emptyAsNull Whether to treat blank strings as {@code null}
+     * @param includePayload Whether to include the request payload (e.g. a JSON body) in the parameters
+     * @param unwrapSingleArray Whether to unwrap a single-element array into a plain value, e.g. {@code ["picker"]} becomes {@code "picker"}; useful for values sent by the ant-design-mobile Picker component, which always submits an array
+     * @param ignoredFields The field names to ignore, may be {@code null}
+     */
+    public static void popRequestParametersToBeanSheared(@Nullable HttpServletRequest request, @Nullable Object bean, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable Collection<String> ignoredFields) {
         if (ObjectUtils.anyNull(bean, request)) {
             return;
         }
         Set<String> ignores = CollectionPlainWraps.newHashSetIfNull(ignoredFields);
         ignores.add(StringVariantConst.TIMESTAMP);
         CollectionPlainWraps.addAllIfNotBlank(ignores, ReflectionUtilsWraps.getFieldNamesWithAnyAnnotationsToSet(bean.getClass(), BeanCopierConst.IGNORABLE_ANNOTATIONS));
-        popRequestParametersToBean(bean, request, emptyAsNull, includePayload, unwrapSingleArray, ignores);
+        popRequestParametersToBean(request, bean, emptyAsNull, includePayload, unwrapSingleArray, ignores);
     }
 }
