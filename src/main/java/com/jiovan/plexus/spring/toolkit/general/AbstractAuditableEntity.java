@@ -17,6 +17,7 @@
 package com.jiovan.plexus.spring.toolkit.general;
 
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import jakarta.persistence.Column;
@@ -53,6 +54,9 @@ import lombok.ToString;
 @ToString
 @SuppressWarnings("unused")
 public abstract class AbstractAuditableEntity implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
+
     /**
      * The user who created this entity.
      */
