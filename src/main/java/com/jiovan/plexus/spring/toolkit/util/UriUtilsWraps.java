@@ -34,6 +34,8 @@ import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.web.util.UrlPathHelper;
 import com.jiovan.plexus.common.toolkit.constant.CharVariantConst;
 import com.jiovan.plexus.common.toolkit.constant.SymbolVariantConst;
+import com.jiovan.plexus.common.toolkit.enumeration.InetProtocolType;
+import com.jiovan.plexus.common.toolkit.util.FilenamePlainWraps;
 import com.jiovan.plexus.common.toolkit.util.StringUtilsWraps;
 
 
@@ -525,6 +527,39 @@ public abstract class UriUtilsWraps {
     @Nullable
     public static UriComponents ofUriComponentsFromUrl(@Nullable String url) {
         return StringUtils.isBlank(url) ? null : UriComponentsBuilder.fromUriString(url).build();
+    }
+
+    /**
+     * Returns the absolute domain of the given url
+     * <p>
+     * The scheme takes part in the url, so a domain without one falls back to the scheme implied by
+     * {@code secureHttp}, otherwise the url would be resolved into a relative path
+     *
+     * @param domain The domain, may contain a scheme and a path prefix
+     * @param secureHttp Whether to use https when the domain has no scheme
+     *
+     * @return The absolute domain, or {@code null} if the domain is blank or has no host
+     */
+    @Nullable
+    public static String getDomain(@Nullable String domain, boolean secureHttp) {
+        if (StringUtils.isBlank(domain)) {
+            return null;
+        }
+        String protocol;
+        if (StringUtilsWraps.startsWithIgnoreCase(domain, InetProtocolType.HTTPS.getValueWithDelimiter())) {
+            protocol = InetProtocolType.HTTPS.getValueWithDelimiter();
+        } else if (StringUtilsWraps.startsWithIgnoreCase(domain, InetProtocolType.HTTP.getValueWithDelimiter())) {
+            protocol = InetProtocolType.HTTP.getValueWithDelimiter();
+        } else {
+            protocol = secureHttp ? InetProtocolType.HTTPS.getValueWithDelimiter() : InetProtocolType.HTTP.getValueWithDelimiter();
+        }
+        String authority = FilenamePlainWraps.removeStartSlashes(StringUtilsWraps.removeStartIgnoreCase(domain, InetProtocolType.HTTP.getValueWithDelimiter(), InetProtocolType.HTTPS.getValueWithDelimiter()));
+        String absoluteUrl = StringUtils.join(protocol, authority);
+        try {
+            return StringUtils.isBlank(URI.create(absoluteUrl).getHost()) ? null : absoluteUrl;
+        } catch (IllegalArgumentException ignored) {
+        }
+        return null;
     }
 
     /**
