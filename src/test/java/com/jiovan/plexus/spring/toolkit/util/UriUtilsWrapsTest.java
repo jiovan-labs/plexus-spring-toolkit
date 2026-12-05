@@ -394,4 +394,19 @@ class UriUtilsWrapsTest {
         log.info("{}: {}", StackTraceWraps.getExecutingMethodName(), result);
         Assertions.assertEquals("https://bar.net:8080/bar/path/page?" + QUERY_STRING + "#fragment", result);
     }
+
+    @Test
+    void replaceSchemaHostPortPath() {
+        String result = UriUtilsWraps.replaceSchemaHostPortPath(QUERY_URI, "https://bar.net:8080/new/path");
+        log.info("{}: {}", StackTraceWraps.getExecutingMethodName(), result);
+        Assertions.assertEquals("https://bar.net:8080/new/path/bar/path/page?" + QUERY_STRING + "#fragment", result);
+    }
+
+    @Test
+    void replaceSchemaHostPortPathWithParserType() {
+        String result = UriUtilsWraps.replaceSchemaHostPortPath(
+                QUERY_URI, UriComponentsBuilder.ParserType.RFC, "https://bar.net:8080/new/path", UriComponentsBuilder.ParserType.RFC);
+        log.info("{}: {}", StackTraceWraps.getExecutingMethodName(), result);
+        Assertions.assertEquals("https://bar.net:8080/new/path/bar/path/page?" + QUERY_STRING + "#fragment", result);
+    }
 }

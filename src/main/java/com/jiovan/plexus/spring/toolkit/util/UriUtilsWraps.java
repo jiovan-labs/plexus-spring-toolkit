@@ -586,4 +586,39 @@ public abstract class UriUtilsWraps {
         }
         return originUrl;
     }
+
+    /**
+     * Returns a new URL with the schema, host and port replaced, and the original path appended to the replacement path
+     *
+     * @return a new URL with the schema, host and port replaced, and the original path appended to the replacement path
+     */
+    @Nullable
+    public static String replaceSchemaHostPortPath(@Nullable String originUrl, @Nullable String replaceUrl) {
+        return replaceSchemaHostPortPath(originUrl, UriComponentsBuilder.ParserType.RFC, replaceUrl, UriComponentsBuilder.ParserType.RFC);
+    }
+
+    /**
+     * Returns a new URL with the schema, host and port replaced, and the original path appended to the replacement path
+     *
+     * @return a new URL with the schema, host and port replaced, and the original path appended to the replacement path
+     */
+    @Nullable
+    @SuppressWarnings({"DataFlowIssue", "DuplicatedCode"})
+    public static String replaceSchemaHostPortPath(@Nullable String originUrl, @Nullable UriComponentsBuilder.ParserType originParserType, @Nullable String replaceUrl, @Nullable UriComponentsBuilder.ParserType replaceParserType) {
+        if (StringUtils.isAnyBlank(originUrl, replaceUrl)) {
+            return originUrl;
+        }
+        try {
+            UriComponents originComp = UriComponentsBuilder.fromUriString(originUrl, ObjectUtils.getIfNull(originParserType, UriComponentsBuilder.ParserType.RFC)).build();
+            UriComponents replaceComp = UriComponentsBuilder.fromUriString(replaceUrl, ObjectUtils.getIfNull(replaceParserType, UriComponentsBuilder.ParserType.RFC)).build();
+            String replacePath = StringUtils.defaultString(replaceComp.getPath());
+            String originPath = StringUtils.defaultString(originComp.getPath());
+            String path = (StringUtils.isBlank(replacePath) || StringUtils.isBlank(originPath))
+                    ? replacePath + originPath
+                    : StringUtilsWraps.removeEnd(replacePath, CharVariantConst.SLASH) + CharVariantConst.SLASH + StringUtilsWraps.removeStart(originPath, CharVariantConst.SLASH);
+            return UriComponentsBuilder.newInstance().scheme(replaceComp.getScheme()).host(replaceComp.getHost()).port(replaceComp.getPort()).path(path).query(originComp.getQuery()).fragment(originComp.getFragment()).build().toUriString();
+        } catch (Exception ignored) {
+        }
+        return originUrl;
+    }
 }
