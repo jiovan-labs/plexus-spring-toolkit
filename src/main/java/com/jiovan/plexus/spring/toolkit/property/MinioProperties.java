@@ -96,6 +96,16 @@ public class MinioProperties implements Serializable {
     private String domain;
 
     /**
+     * Indicates whether the file url should be presigned
+     * <p>
+     * Default is {@code true}. When set to {@code false} the url is returned without any signature,
+     * the expiration no longer takes effect, and the bucket must allow anonymous
+     * {@code s3:GetObject} access, which is typically the case when the endpoint is published
+     * through a reverse proxy that performs its own authentication
+     */
+    private Boolean presignUrl = true;
+
+    /**
      * The canned access control for accessing files
      * <p>
      * For example: "private", "public-read", "public-read-write"
