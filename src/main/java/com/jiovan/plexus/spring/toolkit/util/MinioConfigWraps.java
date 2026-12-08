@@ -88,12 +88,14 @@ public abstract class MinioConfigWraps {
         } else {
             minioClient.disableVirtualStyleEndpoint();
         }
-        if (StringUtils.isNotBlank(properties.getBucket())) {
-            if (BooleanUtils.isTrue(properties.getAutoCreateBucket()) && !isBucketExist(minioClient, properties.getBucket())) {
-                makeBucket(minioClient, properties.getBucket(), properties.getRegion());
+        MinioProperties.DefaultBucket defaultBucket = properties.getDefaultBucket();
+        if (defaultBucket != null && StringUtils.isNotBlank(defaultBucket.getBucketName())) {
+            String bucketName = defaultBucket.getBucketName();
+            if (BooleanUtils.isTrue(defaultBucket.getAutoCreate()) && !isBucketExist(minioClient, bucketName)) {
+                makeBucket(minioClient, bucketName, properties.getRegion());
             }
-            if (properties.getAccessControl() != null && isBucketExist(minioClient, properties.getBucket())) {
-                setBucketAccess(minioClient, properties.getBucket(), properties.getAccessControl());
+            if (defaultBucket.getAccessControl() != null && isBucketExist(minioClient, bucketName)) {
+                setBucketAccess(minioClient, bucketName, defaultBucket.getAccessControl());
             }
         }
         return minioClient;

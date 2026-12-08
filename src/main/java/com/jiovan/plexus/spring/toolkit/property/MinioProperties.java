@@ -38,13 +38,6 @@ import lombok.ToString;
 @SuppressWarnings("unused")
 public class MinioProperties implements Serializable {
     /**
-     * Indicates whether to automatically create bucket if not exists
-     * <p>
-     * Default is {@code true}
-     */
-    private Boolean autoCreateBucket = true;
-
-    /**
      * Endpoint host, is a domain name, IPv4 or IPv6 address, such as
      * <pre>
      *     s3.amazonaws.com
@@ -82,13 +75,6 @@ public class MinioProperties implements Serializable {
     private String secretKey;
 
     /**
-     * Default bucket for endpoint
-     * <p>
-     * Optional. If not set, the bucket will not be created or configured automatically
-     */
-    private String bucket;
-
-    /**
      * The domain of endpoint for accessing files
      * <p>
      * For example: {@code "https://cdn.example.com"}
@@ -103,14 +89,7 @@ public class MinioProperties implements Serializable {
      * {@code s3:GetObject} access, which is typically the case when the endpoint is published
      * through a reverse proxy that performs its own authentication
      */
-    private Boolean presignUrl = true;
-
-    /**
-     * The canned access control for accessing files
-     * <p>
-     * For example: "private", "public-read", "public-read-write"
-     */
-    private MinioAccessType accessControl;
+    private Boolean presignUrlEnabled = true;
 
     /**
      * Name for user agent
@@ -152,4 +131,39 @@ public class MinioProperties implements Serializable {
      * Enables virtual-style endpoint
      */
     private Boolean virtualStyleEnabled;
+
+    /**
+     * Default bucket for endpoint
+     * <p>
+     * Optional. If not set, the bucket will not be created or configured automatically
+     */
+    private DefaultBucket defaultBucket;
+
+
+    /**
+     * Settings of the default bucket for the endpoint
+     */
+    @Getter
+    @Setter
+    @ToString
+    public static class DefaultBucket implements Serializable {
+        /**
+         * Bucket name
+         */
+        private String bucketName;
+
+        /**
+         * Indicates whether to automatically create the bucket if not exists
+         * <p>
+         * Default is {@code true}
+         */
+        private Boolean autoCreate = true;
+
+        /**
+         * The canned access control for accessing files
+         * <p>
+         * For example: "private", "public-read", "public-read-write"
+         */
+        private MinioAccessType accessControl = MinioAccessType.PRIVATE;
+    }
 }
