@@ -1010,10 +1010,13 @@ public abstract class WebUtilsWraps {
      * @return The result of the operation
      */
     public static <T extends ServletRequestWrapper> T getServletRequestWrapper(@Nullable HttpServletRequest request, @Nullable Class<T> expectType) {
-        if (!(request instanceof ServletRequestWrapper alias) || expectType == null) {
+        if (request == null || expectType == null) {
             return null;
         }
-        ServletRequest wrapper = alias.getRequest();
+        if (ClassUtils.isAssignableValue(expectType, request)) {
+            return ObjectUtilsWraps.castAs(request, expectType);
+        }
+        ServletRequest wrapper = (request instanceof ServletRequestWrapper alias) ? alias.getRequest() : null;
         while (wrapper instanceof ServletRequestWrapper subAlias) {
             if (ClassUtils.isAssignableValue(expectType, wrapper)) {
                 return ObjectUtilsWraps.castAs(wrapper, expectType);
