@@ -240,9 +240,16 @@ public abstract class LocaleInputWraps {
     }
 
     /**
-     * Extract multilingual inputs from the given parameter map to beans
+     * Extract multilingual inputs from the given parameter map to beans, one bean per language tag
+     * <p>
+     * Equivalent to calling {@link #extractLocalesToBeans(Supplier, Map, BiConsumer)} with a
+     * {@code null} action. The language tag is not written into the bean automatically.
      *
-     * @see #extractLocalesToBeans(Supplier, Map, BiConsumer)
+     * @param supplier The bean factory, may be {@code null}
+     * @param parameters The parameter map, may be {@code null}
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the factory
+     *         is invalid, or construction fails
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Supplier<T> supplier, @Nullable Map<String, Object> parameters) {
@@ -250,9 +257,16 @@ public abstract class LocaleInputWraps {
     }
 
     /**
-     * Extract multilingual inputs from the given parameter map to beans
+     * Extract multilingual inputs from the given parameter map to beans, one bean per language tag
+     * <p>
+     * Equivalent to calling {@link #extractLocalesToBeans(Class, Map, BiConsumer)} with a
+     * {@code null} action. The language tag is not written into the bean automatically.
      *
-     * @see #extractLocalesToBeans(Supplier, Map, BiConsumer)
+     * @param clazz The bean class, must declare a no-argument constructor
+     * @param parameters The parameter map, may be {@code null}
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the class
+     *         is invalid, or construction fails
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Class<T> clazz, @Nullable Map<String, Object> parameters) {
@@ -261,8 +275,17 @@ public abstract class LocaleInputWraps {
 
     /**
      * Extract multilingual inputs from the given request to beans with default parameter control
+     * <p>
+     * Uses {@code emptyAsNull = true}, {@code includePayload = false}, and
+     * {@code unwrapSingleArray = false}. Equivalent to calling
+     * {@link #extractLocalesToBeans(Supplier, HttpServletRequest, boolean, boolean, boolean, BiConsumer)}
+     * with a {@code null} action.
      *
-     * @see #extractLocalesToBeans(Supplier, HttpServletRequest, boolean, boolean, boolean, BiConsumer)
+     * @param supplier The bean factory, may be {@code null}
+     * @param request The HTTP request, may be {@code null}
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the factory
+     *         is invalid, or construction fails
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Supplier<T> supplier, @Nullable HttpServletRequest request) {
@@ -271,8 +294,17 @@ public abstract class LocaleInputWraps {
 
     /**
      * Extract multilingual inputs from the given request to beans with default parameter control
+     * <p>
+     * Uses {@code emptyAsNull = true}, {@code includePayload = false}, and
+     * {@code unwrapSingleArray = false}. Equivalent to calling
+     * {@link #extractLocalesToBeans(Class, HttpServletRequest, boolean, boolean, boolean, BiConsumer)}
+     * with a {@code null} action.
      *
-     * @see #extractLocalesToBeans(Supplier, HttpServletRequest, boolean, boolean, boolean, BiConsumer)
+     * @param clazz The bean class, must declare a no-argument constructor
+     * @param request The HTTP request, may be {@code null}
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the class
+     *         is invalid, or construction fails
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Class<T> clazz, @Nullable HttpServletRequest request) {
@@ -291,7 +323,7 @@ public abstract class LocaleInputWraps {
      * @param action An optional action receiving the bean and its language tag, may be {@code null}
      *
      * @return One bean per language tag, or {@code null} when no locale input is found, the factory
-     * is invalid, construction fails, or the action throws an exception
+     *         is invalid, construction fails, or the action throws an exception
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Supplier<T> supplier, @Nullable Map<String, Object> parameters, @Nullable BiConsumer<T, String> action) {
@@ -299,9 +331,18 @@ public abstract class LocaleInputWraps {
     }
 
     /**
-     * Extract multilingual inputs from the given parameter map to beans
+     * Extract multilingual inputs from the given parameter map to beans, one bean per language tag
+     * <p>
+     * Beans are created through the given class's no-argument constructor, then populated from the
+     * collected inputs. The action is applied after all properties are set and before the bean is
+     * added to the result.
      *
-     * @see #extractLocalesToBeans(Supplier, Map, BiConsumer)
+     * @param clazz The bean class, must declare a no-argument constructor
+     * @param parameters The parameter map, may be {@code null}
+     * @param action An optional action receiving the bean and its language tag, may be {@code null}
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the class
+     *         is invalid, construction fails, or the action throws an exception
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Class<T> clazz, @Nullable Map<String, Object> parameters, @Nullable BiConsumer<T, String> action) {
@@ -313,8 +354,19 @@ public abstract class LocaleInputWraps {
 
     /**
      * Extract multilingual inputs from the given request to beans with full parameter control
+     * <p>
+     * Equivalent to calling
+     * {@link #extractLocalesToBeans(Supplier, HttpServletRequest, boolean, boolean, boolean, BiConsumer)}
+     * with a {@code null} action.
      *
-     * @see #extractLocalesToBeans(Supplier, HttpServletRequest, boolean, boolean, boolean, BiConsumer)
+     * @param supplier The bean factory, may be {@code null}
+     * @param request The HTTP request, may be {@code null}
+     * @param emptyAsNull Whether to treat blank parameter values as {@code null}
+     * @param includePayload Whether to include JSON or XML payload parameters
+     * @param unwrapSingleArray Whether to unwrap single-element arrays to plain values
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the factory
+     *         is invalid, or construction fails
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Supplier<T> supplier, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
@@ -323,8 +375,19 @@ public abstract class LocaleInputWraps {
 
     /**
      * Extract multilingual inputs from the given request to beans with full parameter control
+     * <p>
+     * Equivalent to calling
+     * {@link #extractLocalesToBeans(Class, HttpServletRequest, boolean, boolean, boolean, BiConsumer)}
+     * with a {@code null} action.
      *
-     * @see #extractLocalesToBeans(Supplier, HttpServletRequest, boolean, boolean, boolean, BiConsumer)
+     * @param clazz The bean class, must declare a no-argument constructor
+     * @param request The HTTP request, may be {@code null}
+     * @param emptyAsNull Whether to treat blank parameter values as {@code null}
+     * @param includePayload Whether to include JSON or XML payload parameters
+     * @param unwrapSingleArray Whether to unwrap single-element arrays to plain values
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the class
+     *         is invalid, or construction fails
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Class<T> clazz, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
@@ -333,8 +396,20 @@ public abstract class LocaleInputWraps {
 
     /**
      * Extract multilingual inputs from the given request to beans with full parameter control
+     * <p>
+     * The request is first converted to a parameter map with the given options, then passed to
+     * {@link #extractLocalesToBeans(Supplier, Map, BiConsumer)}. The action is applied after all
+     * properties are set and before the bean is added to the result.
      *
-     * @see #extractLocalesToBeans(Supplier, Map, BiConsumer)
+     * @param supplier The bean factory, may be {@code null}
+     * @param request The HTTP request, may be {@code null}
+     * @param emptyAsNull Whether to treat blank parameter values as {@code null}
+     * @param includePayload Whether to include JSON or XML payload parameters
+     * @param unwrapSingleArray Whether to unwrap single-element arrays to plain values
+     * @param action An optional action receiving the bean and its language tag, may be {@code null}
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the factory
+     *         is invalid, construction fails, or the action throws an exception
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Supplier<T> supplier, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable BiConsumer<T, String> action) {
@@ -347,8 +422,21 @@ public abstract class LocaleInputWraps {
 
     /**
      * Extract multilingual inputs from the given request to beans with full parameter control
+     * <p>
+     * Beans are created through the given class's no-argument constructor. The request is first
+     * converted to a parameter map with the given options, then passed to
+     * {@link #extractLocalesToBeans(Class, Map, BiConsumer)}. The action is applied after all
+     * properties are set and before the bean is added to the result.
      *
-     * @see #extractLocalesToBeans(Supplier, HttpServletRequest, boolean, boolean, boolean, BiConsumer)
+     * @param clazz The bean class, must declare a no-argument constructor
+     * @param request The HTTP request, may be {@code null}
+     * @param emptyAsNull Whether to treat blank parameter values as {@code null}
+     * @param includePayload Whether to include JSON or XML payload parameters
+     * @param unwrapSingleArray Whether to unwrap single-element arrays to plain values
+     * @param action An optional action receiving the bean and its language tag, may be {@code null}
+     *
+     * @return One bean per language tag, or {@code null} when no locale input is found, the class
+     *         is invalid, construction fails, or the action throws an exception
      */
     @Nullable
     public static <T> List<T> extractLocalesToBeans(@Nullable Class<T> clazz, @Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray, @Nullable BiConsumer<T, String> action) {
