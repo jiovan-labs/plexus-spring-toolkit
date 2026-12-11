@@ -41,21 +41,21 @@ class LocaleInputWrapsTest {
     private MockHttpServletRequest createRegularRequest() {
         MockHttpServletRequest result = new MockHttpServletRequest();
         result.setParameter("organName", "总部");
-        result.setParameter("organName[en-US]", "Head Office");
-        result.setParameter("organName[zh-CN]", "总部");
-        result.setParameter("organName[zh-TW]", "總部");
-        result.setParameter("organAbbr[en-US]", "HQ");
-        result.setParameter("organAbbr[zh-CN]", "总部缩写");
-        result.setParameter("organAbbr[zh-TW]", "總部縮寫");
-        result.setParameter("organName[0]", "zero");
-        result.setParameter("unknownProperty[en-US]", "ignored");
+        result.setParameter("organName__en-US", "Head Office");
+        result.setParameter("organName__zh-CN", "总部");
+        result.setParameter("organName__zh-TW", "總部");
+        result.setParameter("organAbbr__en-US", "HQ");
+        result.setParameter("organAbbr__zh-CN", "总部缩写");
+        result.setParameter("organAbbr__zh-TW", "總部縮寫");
+        result.setParameter("organName__0", "zero");
+        result.setParameter("unknownProperty__en-US", "ignored");
         return result;
     }
 
     private MockHttpServletRequest createEmptyRequest() {
         MockHttpServletRequest result = new MockHttpServletRequest();
         result.setParameter("organName", "总部");
-        result.setParameter("organName[0]", "zero");
+        result.setParameter("organName__0", "zero");
         return result;
     }
 
@@ -63,7 +63,7 @@ class LocaleInputWrapsTest {
         MockHttpServletRequest result = new MockHttpServletRequest();
         result.setContentType("application/json");
         result.setCharacterEncoding(StandardCharsets.UTF_8.name());
-        result.setContent("{\"organName[en-US]\":\"Head Office\",\"organName[zh-CN]\":[\"总部\"]}".getBytes(StandardCharsets.UTF_8));
+        result.setContent("{\"organName__en-US\":\"Head Office\",\"organName__zh-CN\":[\"总部\"]}".getBytes(StandardCharsets.UTF_8));
         return result;
     }
 

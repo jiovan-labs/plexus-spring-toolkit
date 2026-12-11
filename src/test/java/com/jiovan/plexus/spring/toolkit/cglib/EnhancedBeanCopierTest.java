@@ -17,6 +17,10 @@
 package com.jiovan.plexus.spring.toolkit.cglib;
 
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.cglib.core.DebuggingClassWriter;
@@ -33,16 +37,36 @@ import lombok.Data;
 @Slf4j
 class EnhancedBeanCopierTest {
     @Test
-    void copyIgnoreNullSource() {
-        System.setProperty(DebuggingClassWriter.DEBUG_LOCATION_PROPERTY, "D:/spring-test");
-        SimpleStruct source = new SimpleStruct(), target = new SimpleStruct();
-        source.setCode(200);
-        target.setCode(500);
-        target.setName("jiovan");
-        EnhancedBeanCopier copier = EnhancedBeanCopier.create(SimpleStruct.class, SimpleStruct.class, true);
-        copier.copy(source, target, (sourceValue, targetType, targetSetter, targetName, targetValue) -> sourceValue == null ? targetValue : sourceValue);
-        log.info("{} = {}", StackTraceWraps.getExecutingMethodName(), target.getName());
-        Assertions.assertEquals("jiovan", target.getName());
+    void copyIgnoreNullSource() throws IOException {
+        String previous = System.getProperty(DebuggingClassWriter.DEBUG_LOCATION_PROPERTY);
+        System.setProperty(DebuggingClassWriter.DEBUG_LOCATION_PROPERTY, debugDirectory().toString());
+        try {
+            SimpleStruct source = new SimpleStruct(), target = new SimpleStruct();
+            source.setCode(200);
+            target.setCode(500);
+            target.setName("jiovan");
+            EnhancedBeanCopier copier = EnhancedBeanCopier.create(SimpleStruct.class, SimpleStruct.class, true);
+            copier.copy(source, target, (sourceValue, targetType, targetSetter, targetName, targetValue) -> sourceValue == null ? targetValue : sourceValue);
+            log.info("{} = {}", StackTraceWraps.getExecutingMethodName(), target.getName());
+            Assertions.assertEquals("jiovan", target.getName());
+        } finally {
+            if (previous == null) {
+                System.clearProperty(DebuggingClassWriter.DEBUG_LOCATION_PROPERTY);
+            } else {
+                System.setProperty(DebuggingClassWriter.DEBUG_LOCATION_PROPERTY, previous);
+            }
+        }
+    }
+
+    private Path debugDirectory() throws IOException {
+        Path current = Paths.get(System.getProperty("user.dir")).toAbsolutePath().normalize();
+        Path project = current;
+        while (project != null && !Files.isRegularFile(project.resolve("pom.xml"))) {
+            project = project.getParent();
+        }
+        Path result = (project == null ? current : project).resolve("target").resolve("cglib");
+        Files.createDirectories(result);
+        return result;
     }
 
     @Data

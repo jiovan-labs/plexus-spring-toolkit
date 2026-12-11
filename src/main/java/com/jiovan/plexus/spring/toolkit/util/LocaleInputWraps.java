@@ -43,12 +43,12 @@ import com.jiovan.plexus.common.toolkit.util.MapPlainWraps;
  */
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 public abstract class LocaleInputWraps {
-    private static final Pattern LOCALE_KEY_PATTERN = Pattern.compile("^(.+)\\[(" + RegexVariantConst.LANGUAGE_TAG + ")]$");
+    private static final Pattern LOCALE_KEY_PATTERN = Pattern.compile("^(.+)__(" + RegexVariantConst.LANGUAGE_TAG + ")$");
 
     /**
      * Collect multilingual values from the given request
      * <p>
-     * Only parameters in the form of {@code field[lang-tag]} are collected. Both regular
+     * Only parameters in the form of {@code field__lang-tag} are collected. Both regular
      * parameters and payloads are inspected, with blank values kept as-is and single-element
      * arrays not unwrapped.
      *
@@ -110,8 +110,8 @@ public abstract class LocaleInputWraps {
     /**
      * Collect multilingual values from the given parameter map
      * <p>
-     * Only entries in the form of {@code field[lang-tag]} are collected. Default values without
-     * a language tag, non-language bracketed keys such as {@code field[0]} and entries whose
+     * Only entries in the form of {@code field__lang-tag} are collected. Default values without
+     * a language tag, non-language suffixed keys such as {@code field__0} and entries whose
      * value is not a non-blank string are ignored.
      *
      * @param parameters The parameter map, may be {@code null}
