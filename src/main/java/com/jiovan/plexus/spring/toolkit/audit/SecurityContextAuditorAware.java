@@ -28,28 +28,39 @@ import lombok.Setter;
 
 
 /**
- * Implementation of {@link org.springframework.data.domain.AuditorAware} for providing current auditor name
+ * Implementation of {@link org.springframework.data.domain.AuditorAware} for resolving the current auditor
+ * <p>
+ * The auditor value is resolved from the current authentication by a {@link SecurityContextAuditorResolver}.
+ * By default, the authentication name is used; install a custom resolver to return a stable identifier such
+ * as a user id instead.
  *
  * @author David Hsing
  *
+ * @see SecurityContextAuditorResolver
  * @see "https://docs.spring.io/spring-data/jpa/reference/auditing.html"
  */
 @Getter
 @Setter
 public class SecurityContextAuditorAware implements AuditorAware<String> {
     private String defaultAuditor = StringUtils.EMPTY;
+    private SecurityContextAuditorResolver resolver = SecurityUtilsWraps::getAuthenticationName;
 
     /**
-     * Return the current auditor name resolved from the security context.
+     * Return the current auditor resolved from the security context.
      *
      * <p>Falls back to the configured default auditor, and then to an empty string,
-     * when no authenticated name is available.
+     * when the resolver returns no usable value or throws an exception.
      *
-     * @return An {@link Optional} containing the auditor name
+     * @return An {@link Optional} containing the auditor value
      */
     @Nonnull
     @Override
     public Optional<String> getCurrentAuditor() {
-        return Optional.of(ObjectUtils.firstNonNull(SecurityUtilsWraps.getContextAuthenticationName(), defaultAuditor, StringUtils.EMPTY));
+        String resolved = null;
+        try {
+            resolved = resolver.resolve(SecurityUtilsWraps.getContextAuthentication(false));
+        } catch (Exception ignored) {
+        }
+        return Optional.of(ObjectUtils.firstNonNull(StringUtils.trimToNull(resolved), defaultAuditor, StringUtils.EMPTY));
     }
 }
