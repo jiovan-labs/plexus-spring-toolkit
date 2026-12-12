@@ -1642,6 +1642,7 @@ public abstract class RequestParamWraps {
      *
      * @param request The HTTP request, may be {@code null}
      */
+    @Nullable
     public static Map<String, Object> getParameterObjectMap(@Nullable HttpServletRequest request) {
         return getParameterObjectMap(request, false, false, false);
     }
@@ -1652,6 +1653,7 @@ public abstract class RequestParamWraps {
      * @param request The HTTP request, may be {@code null}
      * @param emptyAsNull The given emptyAsNull
      */
+    @Nullable
     public static Map<String, Object> getParameterObjectMap(@Nullable HttpServletRequest request, boolean emptyAsNull) {
         return getParameterObjectMap(request, emptyAsNull, false, false);
     }
@@ -1663,6 +1665,7 @@ public abstract class RequestParamWraps {
      * @param emptyAsNull The given emptyAsNull
      * @param includePayload The given includePayload
      */
+    @Nullable
     public static Map<String, Object> getParameterObjectMap(@Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload) {
         return getParameterObjectMap(request, emptyAsNull, includePayload, false);
     }
@@ -1677,6 +1680,7 @@ public abstract class RequestParamWraps {
      *
      * @return a {@link java.util.LinkedHashMap} that contains all the request parameters
      */
+    @Nullable
     public static Map<String, Object> getParameterObjectMap(@Nullable HttpServletRequest request, boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
         Map<String, Object> result = new LinkedHashMap<>();
         if (request == null) {
@@ -1719,6 +1723,7 @@ public abstract class RequestParamWraps {
     /**
      * Build a parameter map from the current context request.
      */
+    @Nullable
     public static Map<String, Object> getContextRequestParameterObjectMap() {
         return getContextRequestParameterObjectMap(true, false, false);
     }
@@ -1732,6 +1737,7 @@ public abstract class RequestParamWraps {
      *
      * @return a {@link java.util.LinkedHashMap} that contains all the context request parameters
      */
+    @Nullable
     public static Map<String, Object> getContextRequestParameterObjectMap(boolean emptyAsNull, boolean includePayload, boolean unwrapSingleArray) {
         return getParameterObjectMap(WebUtilsWraps.getContextServletRequest(), emptyAsNull, includePayload, unwrapSingleArray);
     }
