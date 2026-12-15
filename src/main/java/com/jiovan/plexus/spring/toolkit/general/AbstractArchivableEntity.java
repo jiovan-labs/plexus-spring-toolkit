@@ -21,6 +21,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import jakarta.persistence.Column;
+import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -47,10 +48,10 @@ public abstract class AbstractArchivableEntity implements Serializable {
     /**
      * The identifier of the archive record.
      */
+    @Id
     @Column(name = "archive_id", nullable = false, updatable = false, length = 40)
     @NotBlank(groups = InsertUpdateSequence.class)
     @Size(max = 40)
-    @JsonIgnore
     private String archiveId;
 
     /**
@@ -59,7 +60,6 @@ public abstract class AbstractArchivableEntity implements Serializable {
     @Column(name = "archive_type", nullable = false, updatable = false, length = 1)
     @NotBlank(groups = InsertUpdateSequence.class)
     @Size(max = 1)
-    @JsonIgnore
     private String archiveType;
 
     /**
