@@ -22,7 +22,7 @@ import jakarta.annotation.Nonnull;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.AuditorAware;
-import com.jiovan.plexus.spring.toolkit.util.SecurityUtilsWraps;
+import com.jiovan.plexus.spring.toolkit.util.SecurityAuthWraps;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -43,7 +43,7 @@ import lombok.Setter;
 @Setter
 public class SecurityContextAuditorAware implements AuditorAware<String> {
     private String defaultAuditor = StringUtils.EMPTY;
-    private SecurityContextAuditorResolver resolver = SecurityUtilsWraps::getAuthenticationName;
+    private SecurityContextAuditorResolver resolver = SecurityAuthWraps::getAuthenticationName;
 
     /**
      * Return the current auditor resolved from the security context.
@@ -58,7 +58,7 @@ public class SecurityContextAuditorAware implements AuditorAware<String> {
     public Optional<String> getCurrentAuditor() {
         String resolved = null;
         try {
-            resolved = resolver.resolve(SecurityUtilsWraps.getContextAuthentication(false));
+            resolved = resolver.resolve(SecurityAuthWraps.getContextAuthentication(false));
         } catch (Exception ignored) {
         }
         return Optional.of(ObjectUtils.firstNonNull(StringUtils.trimToNull(resolved), defaultAuditor, StringUtils.EMPTY));

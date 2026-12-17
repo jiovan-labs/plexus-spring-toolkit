@@ -37,7 +37,7 @@ import org.springframework.web.server.session.WebSessionIdResolver;
  * @see org.springframework.web.server.session.HeaderWebSessionIdResolver
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
-public abstract class SessionUtilsWraps {
+public abstract class SessionResolveWraps {
     /**
      * Return the session id of the given request.
      *

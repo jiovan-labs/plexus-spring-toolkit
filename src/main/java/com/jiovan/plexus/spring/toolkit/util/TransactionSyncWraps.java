@@ -19,6 +19,7 @@ package com.jiovan.plexus.spring.toolkit.util;
 
 import java.util.function.Consumer;
 import jakarta.annotation.Nullable;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
@@ -33,6 +34,19 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
 public abstract class TransactionSyncWraps {
+    /**
+     * Marks the current transaction rollback-only.
+     * <p>
+     * The actual rollback is performed when the transaction boundary is reached.
+     *
+     * @throws org.springframework.transaction.NoTransactionException if no transaction is currently active
+     *
+     * @see TransactionAspectSupport#currentTransactionStatus()
+     */
+    public static void markRollbackOnly() {
+        TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+    }
+
     /**
      * Trigger callback after transaction commit
      *

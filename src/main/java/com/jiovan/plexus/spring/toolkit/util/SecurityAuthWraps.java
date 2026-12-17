@@ -61,7 +61,7 @@ import com.jiovan.plexus.spring.toolkit.security.exception.IllegalAuthentication
  * @see org.springframework.security.core.context.SecurityContextHolder
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
-public abstract class SecurityUtilsWraps {
+public abstract class SecurityAuthWraps {
     /**
      * Return the name of the current authentication.
      *

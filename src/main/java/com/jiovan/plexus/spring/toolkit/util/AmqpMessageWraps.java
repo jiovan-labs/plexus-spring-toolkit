@@ -53,7 +53,7 @@ import com.jiovan.plexus.spring.toolkit.identity.AlternativeUuidGenerator;
  * @see org.springframework.amqp.core.MessageProperties
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
-public abstract class AmqpUtilsWraps {
+public abstract class AmqpMessageWraps {
     /**
      * Build a message post processor that applies basic message properties.
      *

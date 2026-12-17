@@ -44,7 +44,7 @@ import com.jiovan.plexus.spring.toolkit.security.exception.BadCaptchaException;
 import com.jiovan.plexus.spring.toolkit.security.exception.IllegalAuthenticationException;
 import com.jiovan.plexus.spring.toolkit.security.exception.MobileNotFoundException;
 import com.jiovan.plexus.spring.toolkit.util.MessageSourceWraps;
-import com.jiovan.plexus.spring.toolkit.util.SecurityUtilsWraps;
+import com.jiovan.plexus.spring.toolkit.util.SecurityAuthWraps;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -248,7 +248,7 @@ public abstract class MobileCaptchaAuthenticationProvider implements Authenticat
      */
     protected void additionalAuthenticationChecks(@Nonnull UserDetails details, @Nonnull Authentication authentication) throws AuthenticationException {
         String mobile = determineMobile(authentication), dial = determineDial(authentication);
-        String income = SecurityUtilsWraps.getAuthenticationCredentialsAsString(authentication);
+        String income = SecurityAuthWraps.getAuthenticationCredentialsAsString(authentication);
         String stored = getStoredCaptcha(mobile, dial);
         if (StringUtilsWraps.anyNotBlank(income, stored) && !StringUtilsWraps.equals(income, stored)) {
             throw new BadCaptchaException(MessageSourceWraps.getMessage(messageSource, "MobileCaptchaAuthenticationProvider.badMobileOrCaptcha", "Bad mobile or captcha"));    // $NON-NLS-1$ // $NON-NLS-2$

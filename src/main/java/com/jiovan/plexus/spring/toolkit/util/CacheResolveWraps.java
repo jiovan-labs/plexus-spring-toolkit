@@ -37,7 +37,7 @@ import org.springframework.cache.interceptor.CacheResolver;
  * @author David Hsing
  */
 @SuppressWarnings({"unused", "BooleanMethodIsAlwaysInverted", "UnusedReturnValue"})
-public abstract class CacheUtilsWraps {
+public abstract class CacheResolveWraps {
     /**
      * Return the named cache from the manager.
      *
