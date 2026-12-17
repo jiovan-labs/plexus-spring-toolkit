@@ -94,7 +94,7 @@ public class SecurityContextAuditorRegistrar implements DeferredImportSelector {
          * @return The configured auditor aware bean
          */
         @Bean(name = AUDITOR_AWARE)
-        @ConditionalOnMissingBean(value = AuditorAware.class, parameterizedContainer = String.class)
+        @ConditionalOnMissingBean(value = String.class, parameterizedContainer = AuditorAware.class)
         public AuditorAware<String> securityContextAuditorAware(@Nonnull ObjectProvider<SecurityContextAuditorResolver> resolvers) {
             SecurityContextAuditorAware result = new SecurityContextAuditorAware();
             result.setDefaultAuditor(attributes.getString("defaultAuditor"));    // $NON-NLS-1$
