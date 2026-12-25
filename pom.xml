@@ -932,7 +932,6 @@
                         -->
                         <link>https://docs.spring.io/spring-data/data-commons/docs/current/api</link>
                         <link>https://docs.spring.io/spring-data/data-jpa/docs/current/api</link>
-                        <link>https://docs.spring.io/spring-data/data-redis/docs/current/api</link>
                         <link>https://docs.spring.io/spring-data/mongodb/docs/current/api</link>
                         <link>https://docs.spring.io/spring-framework/docs/current/javadoc-api</link>
                         <link>https://docs.spring.io/spring-security/site/docs/current/api</link>
