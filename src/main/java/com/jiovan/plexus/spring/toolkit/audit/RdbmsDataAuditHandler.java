@@ -91,6 +91,6 @@ public class RdbmsDataAuditHandler extends IsNewAwareAuditingHandler {
     @Nonnull
     @Override
     public <T> T markModified(@Nonnull T source) {
-        return (source instanceof AbstractAuditableEntity alias && BooleanUtils.isTrue(alias.getAuditCreating())) ? super.markModified(source) : source;
+        return (source instanceof AbstractAuditableEntity alias && BooleanUtils.isTrue(alias.getAuditUpdating())) ? super.markModified(source) : source;
     }
 }
