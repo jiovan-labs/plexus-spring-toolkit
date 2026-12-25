@@ -25,6 +25,7 @@ import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.reflect.ConstructorSignature;
 import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.aop.support.AopUtils;
+import org.springframework.util.ReflectionUtils;
 import com.jiovan.plexus.common.toolkit.util.ObjectUtilsWraps;
 
 
@@ -170,7 +171,14 @@ public abstract class AopUtilsWraps {
     @Nullable
     public static Method getTargetMethod(@Nullable JoinPoint point) throws NoSuchMethodException, SecurityException {
         MethodSignature signature = getMethodSignature(point);
-        return (signature == null) ? null : point.getTarget().getClass().getMethod(signature.getName(), signature.getParameterTypes());
+        if (signature == null) {
+            return null;
+        }
+        Method method = ReflectionUtils.findMethod(point.getTarget().getClass(), signature.getName(), signature.getParameterTypes());
+        if (method == null) {
+            throw new NoSuchMethodException(signature.getName());
+        }
+        return method;
     }
 
     /**
