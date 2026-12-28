@@ -43,11 +43,11 @@ public class SliderCaptchaStruct implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    private Double x;
-    private Double y;
+    private Integer x;
+    private Integer y;
     private Integer duration;
     private Integer errorCount;
     private Integer sliderOffsetX;
-    private List<List<Double>> trail;
+    private List<List<Integer>> trail;
     private SliderTriggerType targetType;
 }
