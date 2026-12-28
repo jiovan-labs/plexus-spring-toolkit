@@ -33,6 +33,8 @@ import tools.jackson.databind.module.SimpleModule;
  * @see tools.jackson.databind.module.SimpleModule
  */
 public abstract class JodaTimeModule {
+    private static final String MODULE_NAME = "JodaTimeModule";    // $NON-NLS-1$
+
     /**
      * Build a Jackson module with custom serializers and deserializers for Joda-Time types.
      *
@@ -53,7 +55,7 @@ public abstract class JodaTimeModule {
         tools.jackson.datatype.joda.cfg.JacksonJodaDateFormat dateFormatter = new tools.jackson.datatype.joda.cfg.JacksonJodaDateFormat(org.joda.time.format.DateTimeFormat.forPattern(dateFormat));
         tools.jackson.datatype.joda.cfg.JacksonJodaDateFormat timeFormatter = new tools.jackson.datatype.joda.cfg.JacksonJodaDateFormat(org.joda.time.format.DateTimeFormat.forPattern(timeFormat));
         tools.jackson.datatype.joda.cfg.JacksonJodaDateFormat dateTimeFormatter = new tools.jackson.datatype.joda.cfg.JacksonJodaDateFormat(org.joda.time.format.DateTimeFormat.forPattern(dateTimeFormat));
-        SimpleModule result = new tools.jackson.databind.module.SimpleModule();
+        SimpleModule result = new tools.jackson.databind.module.SimpleModule(MODULE_NAME);
         result.addSerializer(org.joda.time.LocalDate.class, new tools.jackson.datatype.joda.ser.LocalDateSerializer(dateFormatter));
         result.addSerializer(org.joda.time.LocalTime.class, new tools.jackson.datatype.joda.ser.LocalTimeSerializer(timeFormatter));
         result.addSerializer(org.joda.time.LocalDateTime.class, new tools.jackson.datatype.joda.ser.LocalDateTimeSerializer(timeFormatter));

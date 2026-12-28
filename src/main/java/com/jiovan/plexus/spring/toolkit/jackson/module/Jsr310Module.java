@@ -34,6 +34,8 @@ import tools.jackson.databind.module.SimpleModule;
  * @see tools.jackson.databind.module.SimpleModule
  */
 public abstract class Jsr310Module {
+    private static final String MODULE_NAME = "Jsr310Module";    // $NON-NLS-1$
+
     /**
      * Build a Jackson module with custom serializers and deserializers for {@code java.time} types.
      *
@@ -51,7 +53,7 @@ public abstract class Jsr310Module {
         dateFormat = StringUtils.defaultIfBlank(dateFormat, TemporalFormatConst.ISO_YYYYMMDD);
         timeFormat = StringUtils.defaultIfBlank(timeFormat, TemporalFormatConst.ISO_HHMMSS);
         dateTimeFormat = StringUtils.defaultIfBlank(dateTimeFormat, TemporalFormatConst.ISO_YYYYMMDD_HHMMSS);
-        SimpleModule result = new tools.jackson.databind.module.SimpleModule();
+        SimpleModule result = new tools.jackson.databind.module.SimpleModule(MODULE_NAME);
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern(dateFormat);
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern(timeFormat);
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern(dateTimeFormat);

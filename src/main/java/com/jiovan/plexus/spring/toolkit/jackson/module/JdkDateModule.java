@@ -36,6 +36,8 @@ import tools.jackson.databind.module.SimpleModule;
  * @see tools.jackson.databind.module.SimpleModule
  */
 public abstract class JdkDateModule {
+    private static final String MODULE_NAME = "JdkDateModule";    // $NON-NLS-1$
+
     /**
      * Build a Jackson module with custom serializers and deserializers for util-date types.
      *
@@ -46,7 +48,7 @@ public abstract class JdkDateModule {
     @Nonnull
     public static SimpleModule mapperModule(@Nullable String dateFormat) {
         dateFormat = StringUtils.defaultIfBlank(dateFormat, TemporalFormatConst.ISO_YYYYMMDD);
-        SimpleModule result = new SimpleModule();
+        SimpleModule result = new SimpleModule(MODULE_NAME);
         result.addSerializer(java.util.Date.class, new tools.jackson.databind.ser.jdk.JavaUtilDateSerializer(false, new SimpleDateFormat(dateFormat)));
         result.addSerializer(java.sql.Date.class, new SqlDateSerializer(false, new SimpleDateFormat(dateFormat)));
         result.addDeserializer(java.util.Date.class, new JdkDateDeserializer());
