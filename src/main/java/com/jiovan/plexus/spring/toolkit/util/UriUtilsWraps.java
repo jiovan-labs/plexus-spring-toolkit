@@ -33,6 +33,7 @@ import org.springframework.web.util.UriComponents;
 import org.springframework.web.util.UriComponentsBuilder;
 import org.springframework.web.util.UrlPathHelper;
 import com.jiovan.plexus.common.toolkit.constant.CharVariantConst;
+import com.jiovan.plexus.common.toolkit.constant.RegexVariantConst;
 import com.jiovan.plexus.common.toolkit.constant.SymbolVariantConst;
 import com.jiovan.plexus.common.toolkit.enumeration.InetProtocolType;
 import com.jiovan.plexus.common.toolkit.util.FilenamePlainWraps;
@@ -459,6 +460,42 @@ public abstract class UriUtilsWraps {
         }
         String path = UrlPathHelper.defaultInstance.getServletPath(request), query = request.getQueryString();
         return StringUtils.isBlank(query) ? path : StringUtils.join(path, CharVariantConst.QUESTION, query);
+    }
+
+    /**
+     * Normalize a URI path by stripping query and fragment, decoding percent-escapes,
+     * rejecting path traversal and backslashes, collapsing repeated slashes and removing the trailing slash.
+     *
+     * @param path The target path, may be {@code null}
+     *
+     * @return The normalized path starting with {@code /}, or {@code null} if blank or invalid
+     */
+    @Nullable
+    public static String normalizePath(@Nullable String path) {
+        if (StringUtils.isBlank(path)) {
+            return null;
+        }
+        String result = StringUtils.trim(path);
+        int query = StringUtils.indexOf(result, CharVariantConst.QUESTION);
+        if (query >= 0) {
+            result = result.substring(0, query);
+        }
+        int fragment = StringUtils.indexOf(result, CharVariantConst.POUND);
+        if (fragment >= 0) {
+            result = result.substring(0, fragment);
+        }
+        // URLDecoder treats '+' as a space, so keep it literal in URL paths
+        result = decodeUrl(StringUtilsWraps.replace(result, CharUtils.toString(CharVariantConst.CROSS), "%2B"));
+        if (result == null || StringUtilsWraps.contains(result, StringUtils.repeat(CharVariantConst.DOT, 2)) || StringUtils.contains(result, CharVariantConst.BACKSLASH)) {
+            return null;
+        }
+        String slash = CharUtils.toString(CharVariantConst.SLASH);
+        result = CharVariantConst.SLASH + StringUtilsWraps.removeStart(result, slash);
+        result = result.replaceAll(slash + RegexVariantConst.MULTIPLE_SUFFIX, slash);
+        if (result.length() > 1) {
+            result = StringUtilsWraps.removeEnd(result, slash);
+        }
+        return result;
     }
 
     /**
